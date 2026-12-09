@@ -1,0 +1,98 @@
+# JARVIS AI OS — Google Cloud Compute Engine deployment
+#
+# Standalone Compose file for a single GCP VM. It runs ONLY:
+#   - redis   (local container; Postgres lives on Neon, NOT on this VM)
+#   - api     (Fastify API + Socket.IO, port 3000)
+#   - worker  (BullMQ worker)
+#
+# Postgres is NOT here: DATABASE_URL points at the isolated Neon database
+# (branch jarvis-ai-os / database jarvis_ai_os / role jarvis_app).
+# The Python services are NOT deployed here (the backend returns
+# `not_configured` for them, same as the Railway setup).
+#
+# MEMORY BUDGET — the Always Free e2-micro has only 1 GB of RAM:
+#   OS + Docker daemon ~200 MB | api 448 MB | worker 256 MB | redis 96 MB
+# That is the whole machine. It runs, but there is almost no headroom:
+# enable the 2 GB swap file (scripts/gcp/setup-vm.sh does this) and expect
+# the first `docker compose up --build` to take several minutes.
+# For comfortable headroom, run an e2-medium (2 vCPU / 4 GB, ~$24/month)
+# on the $300 trial credit instead — same file, no changes needed.
+#
+# SANDBOX: forced OFF here. Running untrusted code in Docker containers
+# needs RAM the free VM does not have. On a bigger VM you can enable it by
+# removing the SANDBOX_ENABLED line below AND mounting the Docker socket
+# into the worker service (see the deploy guide).
+#
+# Usage (on the VM, inside the cloned repo):
+#   cp .env.example .env        # then edit .env (DATABASE_URL = Neon URL)
+#   docker compose -f docker-compose.gcp.yml up -d --build
+#   docker compose -f docker-compose.gcp.yml exec api npx prisma migrate deploy
+#   curl http://localhost:3000/health
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: jarvis-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 96m
+    memswap_limit: 96m
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - jarvis_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: jarvis-api
+    restart: unless-stopped
+    mem_limit: 448m
+    memswap_limit: 768m
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env (Neon pooled URL)}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      SANDBOX_ENABLED: "false"
+      NODE_OPTIONS: --max-old-space-size=320
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./storage:/app/storage
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: jarvis-worker
+    command: ["node", "dist/worker.js"]
+    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 512m
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must be set in .env (Neon pooled URL)}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      SANDBOX_ENABLED: "false"
+      NODE_OPTIONS: --max-old-space-size=192
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./storage:/app/storage
+
+volumes:
+  jarvis_redisdata:
