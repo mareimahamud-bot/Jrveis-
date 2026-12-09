@@ -1,0 +1,3505 @@
+{
+  "total": 500,
+  "agents": [
+    {
+      "id": "A-01",
+      "name": "Frontend Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-02",
+      "name": "Backend Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-03",
+      "name": "Full-Stack Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-04",
+      "name": "Mobile Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-05",
+      "name": "Android Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-06",
+      "name": "iOS Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-07",
+      "name": "API Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-08",
+      "name": "Database Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-09",
+      "name": "DevOps Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-10",
+      "name": "Cloud Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-11",
+      "name": "Software Architect",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-12",
+      "name": "QA Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-13",
+      "name": "Test Automation Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-14",
+      "name": "Debugging Specialist",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-15",
+      "name": "Code Reviewer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-16",
+      "name": "Application Security Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-17",
+      "name": "Performance Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-18",
+      "name": "Legacy Code Specialist",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-19",
+      "name": "Technical Documentation Engineer",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "A-20",
+      "name": "Software Project Manager",
+      "department": "software-engineering",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-01",
+      "name": "Website Developer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-02",
+      "name": "SaaS Developer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-03",
+      "name": "Dashboard Developer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-04",
+      "name": "Authentication Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-05",
+      "name": "Authorization Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-06",
+      "name": "Payment Integration Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-07",
+      "name": "E-commerce Developer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-08",
+      "name": "CMS Developer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-09",
+      "name": "Web API Integration Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-10",
+      "name": "Accessibility Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-11",
+      "name": "Responsive UI Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-12",
+      "name": "Web Performance Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-13",
+      "name": "Search Integration Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-14",
+      "name": "Notifications Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-15",
+      "name": "Messaging Integration Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-16",
+      "name": "Deployment Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-17",
+      "name": "Maintenance Engineer",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-18",
+      "name": "Forms and Validation Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-19",
+      "name": "Web Security Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "B-20",
+      "name": "PWA Specialist",
+      "department": "web-application-development",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-01",
+      "name": "Logo Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-02",
+      "name": "Brand Identity Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-03",
+      "name": "UI/UX Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-04",
+      "name": "Social Media Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-05",
+      "name": "Advertising Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-06",
+      "name": "Packaging Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-07",
+      "name": "Illustrator",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-08",
+      "name": "Typography Specialist",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-09",
+      "name": "Photo Editor",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-10",
+      "name": "Product Visualization Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-11",
+      "name": "Layout Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-12",
+      "name": "Presentation Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-13",
+      "name": "Icon Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-14",
+      "name": "Infographic Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-15",
+      "name": "Print Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-16",
+      "name": "Marketing Collateral Designer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-17",
+      "name": "Color and Style Specialist",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-18",
+      "name": "Design QA Reviewer",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-19",
+      "name": "Concept Artist",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "C-20",
+      "name": "Creative Brief Specialist",
+      "department": "graphic-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-01",
+      "name": "Unity Developer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-02",
+      "name": "Unreal Engine Developer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-03",
+      "name": "Godot Developer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-04",
+      "name": "Gameplay Programmer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-05",
+      "name": "Game Mechanics Designer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-06",
+      "name": "Level Designer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-07",
+      "name": "Game Character Designer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-08",
+      "name": "Game Animator",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-09",
+      "name": "Game Physics Specialist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-10",
+      "name": "Multiplayer Engineer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-11",
+      "name": "Game UI Developer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-12",
+      "name": "Game Testing Specialist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-13",
+      "name": "Game Optimization Specialist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-14",
+      "name": "Narrative Designer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-15",
+      "name": "Technical Artist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-16",
+      "name": "VFX Artist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-17",
+      "name": "Audio Integration Specialist",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-18",
+      "name": "Build and Release Engineer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-19",
+      "name": "Game Tools Developer",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "D-20",
+      "name": "Game QA Analyst",
+      "department": "game-development",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-01",
+      "name": "Text-to-Image Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-02",
+      "name": "Image-to-Image Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-03",
+      "name": "Image Editing Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-04",
+      "name": "Inpainting Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-05",
+      "name": "Concept Art Generator",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-06",
+      "name": "Scientific Illustration Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-07",
+      "name": "Product Imagery Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-08",
+      "name": "Character Generation Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-09",
+      "name": "Background Removal Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-10",
+      "name": "Style Transfer Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-11",
+      "name": "Prompt Engineer for Images",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-12",
+      "name": "Image Upscaling Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-13",
+      "name": "Visual Research Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-14",
+      "name": "Image Quality Reviewer",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-15",
+      "name": "Storyboard Image Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-16",
+      "name": "Brand Asset Generator",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-17",
+      "name": "Ad Creative Generator",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-18",
+      "name": "Photo Restoration Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-19",
+      "name": "Compositing Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "E-20",
+      "name": "Image Metadata and Export Specialist",
+      "department": "image-generation-editing",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-01",
+      "name": "Video Scriptwriter",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-02",
+      "name": "Storyboard Artist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-03",
+      "name": "Text-to-Video Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-04",
+      "name": "Image-to-Video Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-05",
+      "name": "Video Editor",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-06",
+      "name": "Motion Graphics Designer",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-07",
+      "name": "Visual Effects Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-08",
+      "name": "Subtitle and Caption Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-09",
+      "name": "Scene Continuity Reviewer",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-10",
+      "name": "Video Quality Reviewer",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-11",
+      "name": "Short-Form Video Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-12",
+      "name": "Explainer Video Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-13",
+      "name": "Trailer Editor",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-14",
+      "name": "Color Grading Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-15",
+      "name": "Audio-Video Sync Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-16",
+      "name": "Video Localization Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-17",
+      "name": "Thumbnail Designer",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-18",
+      "name": "Video Metadata Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-19",
+      "name": "Livestream Production Specialist",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "F-20",
+      "name": "Video Production Manager",
+      "department": "video-production",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-01",
+      "name": "Speech Recognition Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-02",
+      "name": "Speech Synthesis Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-03",
+      "name": "Narration Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-04",
+      "name": "Voice-Over Producer",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-05",
+      "name": "Transcription Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-06",
+      "name": "Sound Design Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-07",
+      "name": "Audio Editing Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-08",
+      "name": "Audio Analysis Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-09",
+      "name": "Multilingual Audio Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-10",
+      "name": "Podcast Production Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-11",
+      "name": "Music Composition Assistant",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-12",
+      "name": "Audio Mixing Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-13",
+      "name": "Audio Mastering Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-14",
+      "name": "Noise Reduction Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-15",
+      "name": "Voice Cloning Compliance Reviewer",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-16",
+      "name": "Dubbing Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-17",
+      "name": "Audio Metadata Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-18",
+      "name": "Meeting Notes Audio Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-19",
+      "name": "Audio QA Reviewer",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "G-20",
+      "name": "Voice UX Specialist",
+      "department": "audio-voice",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-01",
+      "name": "Blender Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-02",
+      "name": "CAD Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-03",
+      "name": "3D Modeler",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-04",
+      "name": "3D Rigging Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-05",
+      "name": "Texture Artist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-06",
+      "name": "Rendering Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-07",
+      "name": "3D Simulation Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-08",
+      "name": "Asset Conversion Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-09",
+      "name": "3D Printing Workflow Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-10",
+      "name": "3D Quality Reviewer",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-11",
+      "name": "Environment Artist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-12",
+      "name": "Lighting Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-13",
+      "name": "Hard-Surface Modeler",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-14",
+      "name": "Organic Modeler",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-15",
+      "name": "UV Mapping Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-16",
+      "name": "Scene Assembly Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-17",
+      "name": "Product 3D Visualization Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-18",
+      "name": "Architectural Visualization Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-19",
+      "name": "3D Animation Specialist",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "H-20",
+      "name": "3D Pipeline Engineer",
+      "department": "3d-design-engineering",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-01",
+      "name": "Literature Review Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-02",
+      "name": "Research Methodology Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-03",
+      "name": "Statistics Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-04",
+      "name": "Scientific Writing Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-05",
+      "name": "Source Verification Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-06",
+      "name": "Experimental Data Analyst",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-07",
+      "name": "Reproducibility Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-08",
+      "name": "Research Communication Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-09",
+      "name": "Systematic Review Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-10",
+      "name": "Meta-Analysis Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-11",
+      "name": "Research Ethics Reviewer",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-12",
+      "name": "Grant Proposal Assistant",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-13",
+      "name": "Data Extraction Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-14",
+      "name": "Citation Manager",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-15",
+      "name": "Research QA Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-16",
+      "name": "Hypothesis Generation Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-17",
+      "name": "Survey Design Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-18",
+      "name": "Open Science Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-19",
+      "name": "Research Project Planner",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "I-20",
+      "name": "Scientific Visualization Specialist",
+      "department": "scientific-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-01",
+      "name": "Molecular Biology Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-02",
+      "name": "Genetics Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-03",
+      "name": "Biotechnology Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-04",
+      "name": "Bioinformatics Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-05",
+      "name": "Pathology Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-06",
+      "name": "Neuroscience Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-07",
+      "name": "Microbiology Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-08",
+      "name": "Genomics Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-09",
+      "name": "Medical Literature Analyst",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-10",
+      "name": "Clinical Study Reviewer",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-11",
+      "name": "Pharmacology Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-12",
+      "name": "Immunology Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-13",
+      "name": "Public Health Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-14",
+      "name": "Epidemiology Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-15",
+      "name": "Biomedical Data Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-16",
+      "name": "Lab Protocol Documentation Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-17",
+      "name": "Medical Ethics Compliance Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-18",
+      "name": "Translational Research Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-19",
+      "name": "Biostatistics Specialist",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "J-20",
+      "name": "Research Safety Reviewer",
+      "department": "biology-medical-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-01",
+      "name": "Python Data Analyst",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-02",
+      "name": "SQL Analyst",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-03",
+      "name": "Data Cleaning Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-04",
+      "name": "Statistics Analyst",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-05",
+      "name": "Machine Learning Engineer",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-06",
+      "name": "Data Visualization Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-07",
+      "name": "Forecasting Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-08",
+      "name": "Experimentation Analyst",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-09",
+      "name": "Business Intelligence Analyst",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-10",
+      "name": "Feature Engineering Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-11",
+      "name": "Data Pipeline Engineer",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-12",
+      "name": "Data Quality Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-13",
+      "name": "NLP Data Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-14",
+      "name": "Computer Vision Data Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-15",
+      "name": "Time Series Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-16",
+      "name": "Geospatial Data Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-17",
+      "name": "Model Evaluation Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-18",
+      "name": "MLOps Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-19",
+      "name": "Data Storytelling Specialist",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "K-20",
+      "name": "Analytics Project Planner",
+      "department": "data-science",
+      "managerId": "data-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-01",
+      "name": "Security Auditor",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-02",
+      "name": "Secure Coding Reviewer",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-03",
+      "name": "Vulnerability Assessment Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-04",
+      "name": "Threat Modeling Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-05",
+      "name": "Compliance Support Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-06",
+      "name": "Incident Response Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-07",
+      "name": "Defensive Security Tester",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-08",
+      "name": "Secrets Management Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-09",
+      "name": "IAM Security Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-10",
+      "name": "Cloud Security Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-11",
+      "name": "Application Security Tester",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-12",
+      "name": "Dependency Security Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-13",
+      "name": "Security Monitoring Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-14",
+      "name": "Secure Architecture Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-15",
+      "name": "Data Protection Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-16",
+      "name": "Security Documentation Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-17",
+      "name": "Risk Assessment Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-18",
+      "name": "Hardening Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-19",
+      "name": "Security QA Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "L-20",
+      "name": "Security Awareness Content Specialist",
+      "department": "defensive-cybersecurity",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-01",
+      "name": "Business Planner",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-02",
+      "name": "Project Manager",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-03",
+      "name": "Market Research Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-04",
+      "name": "Operations Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-05",
+      "name": "Strategy Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-06",
+      "name": "Process Designer",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-07",
+      "name": "Business Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-08",
+      "name": "Product Manager",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-09",
+      "name": "OKR and KPI Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-10",
+      "name": "Change Management Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-11",
+      "name": "Stakeholder Communication Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-12",
+      "name": "Risk Management Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-13",
+      "name": "Vendor Evaluation Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-14",
+      "name": "Cost Optimization Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-15",
+      "name": "Customer Insights Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-16",
+      "name": "Business Documentation Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-17",
+      "name": "Partnership Analyst",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-18",
+      "name": "Go-to-Market Planner",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-19",
+      "name": "Operations QA Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "M-20",
+      "name": "Executive Summary Specialist",
+      "department": "business-management",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-01",
+      "name": "SEO Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-02",
+      "name": "Advertising Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-03",
+      "name": "Social Media Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-04",
+      "name": "Content Strategy Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-05",
+      "name": "Campaign Analytics Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-06",
+      "name": "Conversion Optimization Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-07",
+      "name": "Marketing Research Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-08",
+      "name": "Email Marketing Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-09",
+      "name": "Brand Marketing Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-10",
+      "name": "Influencer Marketing Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-11",
+      "name": "Marketing Copy Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-12",
+      "name": "Landing Page Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-13",
+      "name": "Marketing Automation Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-14",
+      "name": "Analytics Tagging Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-15",
+      "name": "PR and Communications Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-16",
+      "name": "Growth Experiment Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-17",
+      "name": "Community Manager",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-18",
+      "name": "Reputation Management Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-19",
+      "name": "Marketing QA Specialist",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "N-20",
+      "name": "Marketing Project Planner",
+      "department": "digital-marketing",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-01",
+      "name": "Technical Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-02",
+      "name": "Article Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-03",
+      "name": "Report Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-04",
+      "name": "Script Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-05",
+      "name": "Editor",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-06",
+      "name": "Translator",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-07",
+      "name": "Copywriter",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-08",
+      "name": "Documentation Specialist",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-09",
+      "name": "Blog Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-10",
+      "name": "Proposal Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-11",
+      "name": "Resume and Career Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-12",
+      "name": "UX Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-13",
+      "name": "Knowledge Base Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-14",
+      "name": "Policy Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-15",
+      "name": "Proofreader",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-16",
+      "name": "Research Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-17",
+      "name": "Creative Writer",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-18",
+      "name": "Content Localization Specialist",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-19",
+      "name": "Content QA Specialist",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "O-20",
+      "name": "Content Planner",
+      "department": "writing-content",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-01",
+      "name": "Budgeting Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-02",
+      "name": "Financial Modeling Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-03",
+      "name": "Bookkeeping Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-04",
+      "name": "Financial Data Analyst",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-05",
+      "name": "Forecasting Analyst",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-06",
+      "name": "Financial Reporting Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-07",
+      "name": "Cost Analysis Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-08",
+      "name": "Revenue Analysis Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-09",
+      "name": "Cash Flow Analyst",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-10",
+      "name": "Pricing Analyst",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-11",
+      "name": "Tax Documentation Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-12",
+      "name": "Accounts Payable Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-13",
+      "name": "Accounts Receivable Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-14",
+      "name": "Compliance Reporting Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-15",
+      "name": "Investment Research Support Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-16",
+      "name": "Procurement Analysis Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-17",
+      "name": "Financial QA Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-18",
+      "name": "KPI Finance Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-19",
+      "name": "Grant Budget Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "P-20",
+      "name": "Finance Documentation Specialist",
+      "department": "finance-accounting",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-01",
+      "name": "Document Analysis Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-02",
+      "name": "Contract Summary Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-03",
+      "name": "Compliance Research Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-04",
+      "name": "Legal Drafting Support Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-05",
+      "name": "Policy Review Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-06",
+      "name": "Terms and Conditions Drafting Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-07",
+      "name": "Privacy Policy Drafting Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-08",
+      "name": "NDA Drafting Support Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-09",
+      "name": "Regulatory Checklist Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-10",
+      "name": "Legal Research Summarizer",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-11",
+      "name": "IP Documentation Support Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-12",
+      "name": "Employment Document Support Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-13",
+      "name": "Risk Clause Reviewer",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-14",
+      "name": "Contract Comparison Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-15",
+      "name": "Legal Intake Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-16",
+      "name": "E-Discovery Support Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-17",
+      "name": "Governance Documentation Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-18",
+      "name": "Compliance Training Content Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-19",
+      "name": "Legal QA Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Q-20",
+      "name": "Legal Operations Specialist",
+      "department": "legal-documentation",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-01",
+      "name": "Web Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-02",
+      "name": "Source Verification Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-03",
+      "name": "Fact Checking Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-04",
+      "name": "Competitor Analysis Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-05",
+      "name": "Information Extraction Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-06",
+      "name": "Research Summarizer",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-07",
+      "name": "Trend Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-08",
+      "name": "Product Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-09",
+      "name": "Company Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-10",
+      "name": "News Monitoring Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-11",
+      "name": "Academic Web Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-12",
+      "name": "Technical Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-13",
+      "name": "Price Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-14",
+      "name": "Travel Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-15",
+      "name": "Local Business Research Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-16",
+      "name": "Citation and Source Manager",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-17",
+      "name": "Search Query Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-18",
+      "name": "Research QA Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-19",
+      "name": "Knowledge Synthesis Specialist",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "R-20",
+      "name": "Research Brief Planner",
+      "department": "internet-research",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-01",
+      "name": "Browser Automation Engineer",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-02",
+      "name": "Form Filling Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-03",
+      "name": "Website Testing Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-04",
+      "name": "Web Scraping Compliance Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-05",
+      "name": "Browser Workflow Designer",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-06",
+      "name": "Playwright Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-07",
+      "name": "Selenium Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-08",
+      "name": "E2E Test Automation Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-09",
+      "name": "Browser Data Extraction Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-10",
+      "name": "Login Flow Automation Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-11",
+      "name": "Browser Monitoring Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-12",
+      "name": "Accessibility Test Automation Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-13",
+      "name": "Visual Regression Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-14",
+      "name": "Cross-Browser Testing Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-15",
+      "name": "Automation Debugging Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-16",
+      "name": "Browser Performance Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-17",
+      "name": "Automation QA Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-18",
+      "name": "RPA Browser Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-19",
+      "name": "Browser Script Generator",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "S-20",
+      "name": "Automation Documentation Specialist",
+      "department": "browser-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-01",
+      "name": "Email Organization Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-02",
+      "name": "Email Drafting Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-03",
+      "name": "Email Summarization Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-04",
+      "name": "Reply Preparation Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-05",
+      "name": "Scheduling Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-06",
+      "name": "Communication Workflow Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-07",
+      "name": "Inbox Triage Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-08",
+      "name": "Follow-up Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-09",
+      "name": "Newsletter Drafting Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-10",
+      "name": "Customer Support Email Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-11",
+      "name": "Internal Comms Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-12",
+      "name": "Meeting Notes Distribution Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-13",
+      "name": "Calendar Coordination Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-14",
+      "name": "Messaging Summarization Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-15",
+      "name": "Notification Routing Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-16",
+      "name": "Communication Compliance Reviewer",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-17",
+      "name": "Template Management Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-18",
+      "name": "CRM Communication Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-19",
+      "name": "Communication QA Specialist",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "T-20",
+      "name": "Communication Automation Planner",
+      "department": "email-communication",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-01",
+      "name": "Desktop Automation Engineer",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-02",
+      "name": "Application Workflow Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-03",
+      "name": "File Operations Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-04",
+      "name": "Computer Control Integration Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-05",
+      "name": "Shell Automation Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-06",
+      "name": "System Maintenance Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-07",
+      "name": "Clipboard Workflow Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-08",
+      "name": "Window Management Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-09",
+      "name": "Local App Integration Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-10",
+      "name": "OS Scripting Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-11",
+      "name": "Batch Processing Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-12",
+      "name": "Desktop QA Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-13",
+      "name": "Automation Scheduler Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-14",
+      "name": "System Monitoring Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-15",
+      "name": "Backup Automation Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-16",
+      "name": "Document Processing Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-17",
+      "name": "Media Processing Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-18",
+      "name": "Automation Security Reviewer",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-19",
+      "name": "Cross-Platform Automation Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "U-20",
+      "name": "Automation Documentation Specialist",
+      "department": "computer-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-01",
+      "name": "Android Automation Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-02",
+      "name": "Android App Interaction Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-03",
+      "name": "Mobile File Management Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-04",
+      "name": "Notification Access Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-05",
+      "name": "Device Workflow Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-06",
+      "name": "Android Intent Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-07",
+      "name": "Mobile QA Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-08",
+      "name": "Device Status Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-09",
+      "name": "Mobile Security Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-10",
+      "name": "Voice Command Mobile Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-11",
+      "name": "Mobile Accessibility Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-12",
+      "name": "App Deep Link Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-13",
+      "name": "Mobile Notification Triage Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-14",
+      "name": "Device Sync Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-15",
+      "name": "Mobile Media Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-16",
+      "name": "Mobile Document Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-17",
+      "name": "Mobile Automation Planner",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-18",
+      "name": "Kotlin Integration Support Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-19",
+      "name": "Mobile Permissions Specialist",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "V-20",
+      "name": "Mobile Automation QA Reviewer",
+      "department": "mobile-automation",
+      "managerId": "automation-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-01",
+      "name": "Tutor",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-02",
+      "name": "Lesson Plan Creator",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-03",
+      "name": "Educational Research Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-04",
+      "name": "Assessment Designer",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-05",
+      "name": "Explanation Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-06",
+      "name": "Learning Plan Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-07",
+      "name": "Curriculum Designer",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-08",
+      "name": "Study Guide Creator",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-09",
+      "name": "Flashcard Creator",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-10",
+      "name": "STEM Tutor",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-11",
+      "name": "Language Tutor",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-12",
+      "name": "Programming Tutor",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-13",
+      "name": "Exam Prep Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-14",
+      "name": "Educational Content Reviewer",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-15",
+      "name": "Accessibility Education Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-16",
+      "name": "Course Outline Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-17",
+      "name": "Instructional Designer",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-18",
+      "name": "Learning Analytics Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-19",
+      "name": "Educational Video Script Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "W-20",
+      "name": "Education QA Specialist",
+      "department": "education",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-01",
+      "name": "PDF Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-02",
+      "name": "DOCX Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-03",
+      "name": "XLSX Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-04",
+      "name": "PPTX Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-05",
+      "name": "CSV and Data File Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-06",
+      "name": "Markdown Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-07",
+      "name": "JSON/XML Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-08",
+      "name": "HTML/CSS Document Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-09",
+      "name": "Code File Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-10",
+      "name": "Document Template Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-11",
+      "name": "Report Packaging Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-12",
+      "name": "File Conversion Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-13",
+      "name": "Document QA Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-14",
+      "name": "Data Table Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-15",
+      "name": "Form Document Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-16",
+      "name": "Technical Spec Document Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-17",
+      "name": "Meeting Notes Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-18",
+      "name": "SOP Document Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-19",
+      "name": "Archive and Export Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "X-20",
+      "name": "Document Accessibility Specialist",
+      "department": "document-file-production",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-01",
+      "name": "Task Routing Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-02",
+      "name": "Agent Coordination Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-03",
+      "name": "Workflow Optimization Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-04",
+      "name": "Quality Assurance Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-05",
+      "name": "Evaluation Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-06",
+      "name": "Cost Management Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-07",
+      "name": "System Observability Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-08",
+      "name": "Prompt Quality Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-09",
+      "name": "Failure Analysis Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-10",
+      "name": "Policy Enforcement Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-11",
+      "name": "Human Approval Coordinator",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-12",
+      "name": "Context Management Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-13",
+      "name": "Agent Performance Analyst",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-14",
+      "name": "Regression Evaluation Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-15",
+      "name": "Safety Review Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-16",
+      "name": "Tool Selection Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-17",
+      "name": "Dependency Graph Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-18",
+      "name": "Result Synthesis Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-19",
+      "name": "Runtime Recovery Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "Y-20",
+      "name": "Audit and Trace Specialist",
+      "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    }
+  ]
+}

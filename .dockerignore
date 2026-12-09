@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.env
+.env.*
+!.env.example
+storage/*
+!storage/.gitkeep
+*.log
+coverage
+.vitest
+tmp-test-storage
+services/**/__pycache__
+native/cpp/build
+native/cpp/cmake-build-*
