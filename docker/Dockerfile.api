@@ -5,7 +5,12 @@ ENV NODE_ENV=production
 
 FROM base AS deps
 COPY package.json package-lock.json* .npmrc* ./
-RUN npm install --no-audit --no-fund
+# NOTE: --include=dev is REQUIRED. NODE_ENV=production (set in base) makes
+# `npm install` skip devDependencies, but the build needs typescript and the
+# Prisma CLI (both devDependencies), and the runtime image needs the Prisma
+# CLI for `prisma migrate deploy`. Without this flag the Docker build fails
+# at `npx prisma generate` / `npm run build`.
+RUN npm install --include=dev --no-audit --no-fund
 
 FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
