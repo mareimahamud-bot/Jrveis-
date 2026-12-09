@@ -4,6 +4,7 @@ import { memoryService } from '../../jarvis/memory/memory.service';
 import { z } from 'zod';
 import { badRequest } from '../errors';
 import { MemoryScope } from '@prisma/client';
+import { assertProjectOwnedBy } from '../ownership';
 
 export async function memoryRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/memory', { preHandler: [requireAuth] }, async (request, reply) => {
@@ -11,6 +12,10 @@ export async function memoryRoutes(app: FastifyInstance): Promise<void> {
     const q = request.query as { scope?: string; projectId?: string; agentId?: string; key?: string };
     const scope = (q.scope as MemoryScope) ?? 'USER';
     if (!['USER', 'PROJECT', 'AGENT', 'SHARED'].includes(scope)) throw badRequest('Invalid scope');
+
+    // Project memory belongs to the project owner; another user's projectId
+    // must not leak its memory.
+    if (scope === 'PROJECT' && q.projectId) await assertProjectOwnedBy(q.projectId, auth.id);
 
     if (q.key) {
       const item = await memoryService.get({ scope, userId: scope === 'USER' ? auth.id : undefined, projectId: q.projectId, agentId: q.agentId, key: q.key });
@@ -47,6 +52,10 @@ export async function memoryRoutes(app: FastifyInstance): Promise<void> {
     }
     if (parsed.data.scope === 'SHARED' && auth.role !== 'ADMIN') {
       throw badRequest('Only admins may write SHARED memory');
+    }
+    // Project memory may only be written by the project owner.
+    if (parsed.data.scope === 'PROJECT' && parsed.data.projectId) {
+      await assertProjectOwnedBy(parsed.data.projectId, auth.id);
     }
 
     const item = await memoryService.put({

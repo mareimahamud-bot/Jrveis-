@@ -6,6 +6,7 @@ import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../../sec
 import { badRequest, unauthorized, conflict } from '../errors';
 import { requireAuth } from '../auth-middleware';
 import { writeAuditLog } from '../../security/audit';
+import { env } from '../../config/env';
 import crypto from 'crypto';
 
 const registerSchema = z.object({
@@ -32,7 +33,7 @@ async function issueSessionTokens(user: { id: string; email: string; role: strin
   const accessToken = await signAccessToken({ sub: user.id, email: user.email, role: user.role, sid: sessionId });
   const refreshToken = await signRefreshToken({ sub: user.id, sid: sessionId });
   const refreshTokenHash = hashToken(refreshToken);
-  const expiresAt = new Date(Date.now() + Number(process.env.JWT_REFRESH_TTL_SECONDS ?? 2592000) * 1000);
+  const expiresAt = new Date(Date.now() + env.JWT_REFRESH_TTL_SECONDS * 1000);
 
   await prisma.session.create({
     data: {
@@ -166,7 +167,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const newAccessToken = await signAccessToken({ sub: user.id, email: user.email, role: user.role, sid: session.id });
     const newRefreshToken = await signRefreshToken({ sub: user.id, sid: session.id });
     const newHash = hashToken(newRefreshToken);
-    const newExpiresAt = new Date(Date.now() + Number(process.env.JWT_REFRESH_TTL_SECONDS ?? 2592000) * 1000);
+    const newExpiresAt = new Date(Date.now() + env.JWT_REFRESH_TTL_SECONDS * 1000);
 
     await prisma.session.update({
       where: { id: session.id },

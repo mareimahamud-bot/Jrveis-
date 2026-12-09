@@ -47,6 +47,14 @@ export class IntegrationRegistry {
   list(): IntegrationDefinition[] { return integrations; }
   get(id: string): IntegrationDefinition | undefined { return integrations.find((i) => i.id === id); }
   listByCategory(category: string): IntegrationDefinition[] { return integrations.filter((i) => i.category === category); }
+  /** Status helper (OAuth): is this catalog entry an OAuth2 integration? */
+  isOAuthIntegration(id: string): boolean {
+    return this.get(id)?.authMethod === 'oauth2';
+  }
+  /** Status helper (OAuth): all catalog entries that use OAuth2. */
+  listOAuthIntegrations(): IntegrationDefinition[] {
+    return integrations.filter((i) => i.authMethod === 'oauth2');
+  }
 }
 
 export const integrationRegistry = new IntegrationRegistry();

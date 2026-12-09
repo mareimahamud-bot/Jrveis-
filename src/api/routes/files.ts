@@ -3,8 +3,9 @@ import { requireAuth } from '../auth-middleware';
 import { prisma } from '../../database/prisma';
 import { z } from 'zod';
 import { badRequest, notFound } from '../errors';
-import { localStorageService } from '../../files/storage.service';
+import { storageService } from '../../files/storage.service';
 import { randomUUID } from 'crypto';
+import { assertProjectOwnedBy, assertTaskOwnedBy } from '../ownership';
 
 export async function fileRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/files', { preHandler: [requireAuth] }, async (request, reply) => {
@@ -31,8 +32,12 @@ export async function fileRoutes(app: FastifyInstance): Promise<void> {
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid file payload', parsed.error.flatten());
 
+    // A file may only be attached to the caller's own project/task.
+    if (parsed.data.projectId) await assertProjectOwnedBy(parsed.data.projectId, auth.id);
+    if (parsed.data.taskId) await assertTaskOwnedBy(parsed.data.taskId, auth.id);
+
     const storageKey = `${auth.id}/${parsed.data.projectId ?? 'general'}/${randomUUID()}-${parsed.data.name}`;
-    const saved = await localStorageService.saveText(storageKey, parsed.data.content);
+    const saved = await storageService.saveText(storageKey, parsed.data.content);
 
     const file = await prisma.fileArtifact.create({
       data: {
@@ -65,7 +70,7 @@ export async function fileRoutes(app: FastifyInstance): Promise<void> {
     const { id } = request.params as { id: string };
     const file = await prisma.fileArtifact.findFirst({ where: { id, ownerId: auth.id } });
     if (!file) throw notFound('File not found');
-    const content = await localStorageService.readText(file.storageKey);
+    const content = await storageService.readText(file.storageKey);
     return reply.send({ file, content });
   });
 }

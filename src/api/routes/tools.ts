@@ -6,6 +6,8 @@ import { z } from 'zod';
 import { badRequest, notFound } from '../errors';
 import { prisma } from '../../database/prisma';
 import { writeAuditLog } from '../../security/audit';
+import { env } from '../../config/env';
+import { sandboxExecutor } from '../../sandbox/executor';
 
 export async function toolRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/tools', { preHandler: [requireAuth] }, async (_request, reply) => {
@@ -17,6 +19,39 @@ export async function toolRoutes(app: FastifyInstance): Promise<void> {
     const tool = toolRegistry.get(id);
     if (!tool) throw notFound('Tool not found');
     return reply.send({ tool });
+  });
+
+  app.post('/api/v1/tools/sandbox/execute', { preHandler: [requireAuth] }, async (request, reply) => {
+    const auth = request.authUser!;
+    const schema = z.object({
+      language: z.enum(['node', 'python', 'shell']),
+      code: z.string(),
+      timeoutMs: z.number().int().positive().max(env.SANDBOX_TIMEOUT_MS).optional(),
+      memoryMb: z.number().int().positive().optional(),
+    });
+    const parsed = schema.safeParse(request.body ?? {});
+    if (!parsed.success) throw badRequest('Invalid sandbox execution payload', parsed.error.flatten());
+
+    // Throws DockerUnavailableError (503 / docker_unavailable) when the
+    // Docker daemon is unreachable — never a fabricated result.
+    const result = await sandboxExecutor.execute(parsed.data);
+
+    // Audit the execution, but never the submitted code (it may contain secrets).
+    await writeAuditLog({
+      actorUserId: auth.id,
+      actorType: 'user',
+      action: 'sandbox.execute',
+      resourceType: 'sandbox_execution',
+      metadata: {
+        language: parsed.data.language,
+        exitCode: result.exitCode,
+        timedOut: result.timedOut,
+        durationMs: result.durationMs,
+        truncated: result.truncated,
+      },
+    });
+
+    return reply.send({ result });
   });
 
   app.get('/api/v1/integrations', { preHandler: [requireAuth] }, async (_request, reply) => {

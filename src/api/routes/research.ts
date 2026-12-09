@@ -3,14 +3,19 @@ import { requireAuth } from '../auth-middleware';
 import { z } from 'zod';
 import { badRequest } from '../errors';
 import { env } from '../../config/env';
+import { ProviderError } from '../../jarvis/voice/provider-error';
+import { runResearchQuery } from '../../jarvis/research/index';
 
 export async function researchRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/research/status', { preHandler: [requireAuth] }, async (_request, reply) => {
     return reply.send({
       pythonResearchService: { url: env.PYTHON_RESEARCH_URL, configured: Boolean(env.PYTHON_RESEARCH_URL) },
       pythonDataService: { url: env.PYTHON_DATA_URL, configured: Boolean(env.PYTHON_DATA_URL) },
-      webSearchProvider: { configured: false, note: 'No web search provider configured in this build. Register and connect a search provider (e.g., SerpAPI/Google CSE) before claiming live web research.' },
-      scientificSources: { configured: false, note: 'No scientific database API keys configured (Semantic Scholar/PubMed/NCBI). Connect providers to enable live literature retrieval.' },
+      webSearchProvider: { configured: Boolean(env.SERPAPI_API_KEY), provider: env.SERPAPI_API_KEY ? 'serpapi' : 'none', note: 'Set SERPAPI_API_KEY to enable SerpAPI web search.' },
+      scientificSources: {
+        semanticScholar: { configured: true, note: 'Works without a key (lower rate limits); SEMANTIC_SCHOLAR_API_KEY raises limits.' },
+        pubmed: { configured: true, note: 'Works without a key; NCBI_API_KEY raises rate limits.' },
+      },
     });
   });
 
@@ -23,17 +28,24 @@ export async function researchRoutes(app: FastifyInstance): Promise<void> {
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid research query', parsed.error.flatten());
 
-    // Honest response: no live external research provider is wired by default.
-    return reply.status(503).send({
-      status: 'not_configured',
-      message: 'Live research retrieval is not configured. Connect a search/scientific provider and/or start the python-research service, then wire the adapter. No fabricated sources were generated.',
-      query: parsed.data.query,
-      requestedSources: parsed.data.sources ?? [],
-      nextSteps: [
-        'Configure a web search provider (e.g., SerpAPI) and store API key in secret manager/backend env',
-        'Configure scientific APIs (Semantic Scholar/PubMed) if needed',
-        'Start services/python-research and implement provider adapter call',
-      ],
-    });
+    try {
+      const result = await runResearchQuery({
+        query: parsed.data.query,
+        sources: parsed.data.sources,
+        maxResults: parsed.data.maxResults,
+      });
+      return reply.send(result);
+    } catch (err) {
+      if (err instanceof ProviderError) {
+        return reply.status(err.statusCode).send({
+          status: err.code,
+          message: err.message,
+          query: parsed.data.query,
+          requestedSources: parsed.data.sources ?? [],
+          ...(err.requiredConfig ? { requiredConfig: err.requiredConfig } : {}),
+        });
+      }
+      throw err;
+    }
   });
 }

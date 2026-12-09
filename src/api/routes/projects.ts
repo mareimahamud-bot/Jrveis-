@@ -10,6 +10,13 @@ const createProjectSchema = z.object({
   metadata: z.record(z.any()).optional(),
 });
 
+// PATCH accepts the create fields plus status, so a project can be archived,
+// completed, or failed — the ProjectStatus enum existed in the schema but the
+// API never exposed it.
+const patchProjectSchema = createProjectSchema.partial().extend({
+  status: z.enum(['ACTIVE', 'ARCHIVED', 'COMPLETED', 'FAILED']).optional(),
+});
+
 export async function projectRoutes(app: FastifyInstance): Promise<void> {
   app.post('/api/v1/projects', { preHandler: [requireAuth] }, async (request, reply) => {
     const auth = request.authUser!;
@@ -43,7 +50,7 @@ export async function projectRoutes(app: FastifyInstance): Promise<void> {
   app.patch('/api/v1/projects/:id', { preHandler: [requireAuth] }, async (request, reply) => {
     const auth = request.authUser!;
     const { id } = request.params as { id: string };
-    const parsed = createProjectSchema.partial().safeParse(request.body);
+    const parsed = patchProjectSchema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid project payload', parsed.error.flatten());
     const existing = await prisma.project.findFirst({ where: { id, ownerId: auth.id } });
     if (!existing) throw notFound('Project not found');

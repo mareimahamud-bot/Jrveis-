@@ -5,6 +5,7 @@ import { jarvisService } from '../../jarvis/jarvis.service';
 import { badRequest } from '../errors';
 import { prisma } from '../../database/prisma';
 import { conversationService } from '../../jarvis/conversation/conversation.service';
+import { assertProjectOwnedBy } from '../ownership';
 
 const chatSchema = z.object({
   conversationId: z.string().uuid().optional(),
@@ -19,6 +20,9 @@ export async function jarvisRoutes(app: FastifyInstance): Promise<void> {
     const parsed = chatSchema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid chat payload', parsed.error.flatten());
     const auth = request.authUser!;
+
+    // A chat (and the tasks it creates) may only attach to the caller's own project.
+    if (parsed.data.projectId) await assertProjectOwnedBy(parsed.data.projectId, auth.id);
 
     const result = await jarvisService.chat({
       userId: auth.id,

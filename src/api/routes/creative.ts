@@ -3,24 +3,33 @@ import { requireAuth } from '../auth-middleware';
 import { z } from 'zod';
 import { badRequest } from '../errors';
 import { env } from '../../config/env';
+import { ProviderError } from '../../jarvis/voice/provider-error';
+import {
+  generateImage,
+  generateVideo,
+  generateAudioNotConfigured,
+  getVideoTaskStatus,
+  mediaConfigFromEnv,
+  SUPPORTED_IMAGE_PROVIDERS,
+  SUPPORTED_VIDEO_PROVIDERS,
+} from '../../jarvis/media/dispatcher';
 
-function notConfiguredReply(reply: any, capability: string, providerEnv: string, provider: string) {
-  return reply.status(503).send({
-    status: 'not_configured',
-    capability,
-    provider,
-    message: `${capability} is not configured. Connect a real provider and set ${providerEnv} before marking this capability functional. No fake generation is performed.`,
+function providerErrorReply(reply: any, err: ProviderError) {
+  return reply.status(err.statusCode).send({
+    status: err.code,
+    message: err.message,
+    ...(err.requiredConfig ? { requiredConfig: err.requiredConfig } : {}),
   });
 }
 
 export async function creativeRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/creative/status', { preHandler: [requireAuth] }, async (_request, reply) => {
     return reply.send({
-      image: { provider: env.IMAGE_PROVIDER, configured: env.IMAGE_PROVIDER !== 'none' },
-      video: { provider: env.VIDEO_PROVIDER, configured: env.VIDEO_PROVIDER !== 'none' },
-      audio: { provider: env.AUDIO_PROVIDER, configured: env.AUDIO_PROVIDER !== 'none' },
-      threeD: { provider: env.THREED_PROVIDER, configured: env.THREED_PROVIDER !== 'none' },
-      note: 'Creative generation endpoints return not_configured until a real provider is connected and tested.',
+      image: { provider: env.IMAGE_PROVIDER, configured: env.IMAGE_PROVIDER !== 'none', supported: [...SUPPORTED_IMAGE_PROVIDERS] },
+      video: { provider: env.VIDEO_PROVIDER, configured: env.VIDEO_PROVIDER !== 'none', supported: [...SUPPORTED_VIDEO_PROVIDERS] },
+      audio: { provider: env.AUDIO_PROVIDER, configured: false, note: 'No audio provider is wired in this build.' },
+      threeD: { provider: env.THREED_PROVIDER, configured: env.THREED_PROVIDER !== 'none', note: 'No 3D provider is wired in this build.' },
+      note: 'Creative generation endpoints call the real configured provider. Unconfigured capabilities return not_configured; no fake generation is performed.',
     });
   });
 
@@ -28,23 +37,59 @@ export async function creativeRoutes(app: FastifyInstance): Promise<void> {
     const schema = z.object({ prompt: z.string().min(1), size: z.string().optional(), style: z.string().optional(), n: z.number().int().min(1).max(4).optional() });
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid image generation request', parsed.error.flatten());
-    if (env.IMAGE_PROVIDER === 'none') return notConfiguredReply(reply, 'Image generation', 'IMAGE_PROVIDER', env.IMAGE_PROVIDER);
-    return reply.status(501).send({ status: 'provider_adapter_not_implemented_for_runtime', message: `Image provider '${env.IMAGE_PROVIDER}' selected but adapter not wired in this build.` });
+    try {
+      const result = await generateImage(mediaConfigFromEnv(), {
+        prompt: parsed.data.prompt,
+        size: parsed.data.size,
+        style: parsed.data.style,
+        n: parsed.data.n,
+      });
+      return reply.send(result);
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
+    }
   });
 
   app.post('/api/v1/creative/video/generate', { preHandler: [requireAuth] }, async (request, reply) => {
     const schema = z.object({ prompt: z.string().min(1), durationSeconds: z.number().int().positive().optional(), aspectRatio: z.string().optional() });
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid video generation request', parsed.error.flatten());
-    if (env.VIDEO_PROVIDER === 'none') return notConfiguredReply(reply, 'Video generation', 'VIDEO_PROVIDER', env.VIDEO_PROVIDER);
-    return reply.status(501).send({ status: 'provider_adapter_not_implemented_for_runtime', message: `Video provider '${env.VIDEO_PROVIDER}' selected but adapter not wired in this build.` });
+    try {
+      // Async: starts a real Runway task; returns the provider task id + status, never a finished video.
+      const result = await generateVideo(mediaConfigFromEnv(), {
+        prompt: parsed.data.prompt,
+        durationSeconds: parsed.data.durationSeconds,
+        aspectRatio: parsed.data.aspectRatio,
+      });
+      return reply.send({ ...result, note: 'Video generation is asynchronous. Poll GET /api/v1/creative/video/tasks/:taskId for completion; no finished video is claimed here.' });
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
+    }
+  });
+
+  app.get('/api/v1/creative/video/tasks/:taskId', { preHandler: [requireAuth] }, async (request, reply) => {
+    const { taskId } = request.params as { taskId: string };
+    if (!taskId) throw badRequest('taskId is required');
+    try {
+      const result = await getVideoTaskStatus(mediaConfigFromEnv(), taskId);
+      return reply.send(result);
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
+    }
   });
 
   app.post('/api/v1/creative/audio/generate', { preHandler: [requireAuth] }, async (request, reply) => {
     const schema = z.object({ prompt: z.string().min(1), durationSeconds: z.number().int().positive().optional() });
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid audio generation request', parsed.error.flatten());
-    if (env.AUDIO_PROVIDER === 'none') return notConfiguredReply(reply, 'Audio generation', 'AUDIO_PROVIDER', env.AUDIO_PROVIDER);
-    return reply.status(501).send({ status: 'provider_adapter_not_implemented_for_runtime', message: `Audio provider '${env.AUDIO_PROVIDER}' selected but adapter not wired in this build.` });
+    try {
+      generateAudioNotConfigured();
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
+    }
   });
 }

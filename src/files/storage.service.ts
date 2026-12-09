@@ -2,6 +2,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import crypto from 'crypto';
 import { env } from '../config/env';
+import { S3StorageService } from './s3-adapter';
 
 export interface SavedFile {
   storageKey: string;
@@ -10,7 +11,13 @@ export interface SavedFile {
   absolutePath: string;
 }
 
-export class LocalStorageService {
+export interface StorageService {
+  saveText(storageKey: string, content: string): Promise<SavedFile>;
+  readText(storageKey: string): Promise<string>;
+  exists(storageKey: string): Promise<boolean>;
+}
+
+export class LocalStorageService implements StorageService {
   private root: string;
 
   constructor(root = env.STORAGE_LOCAL_ROOT) {
@@ -55,4 +62,20 @@ export class LocalStorageService {
   }
 }
 
+/**
+ * Build the storage implementation selected by STORAGE_DRIVER.
+ * Throws at startup when STORAGE_DRIVER=s3 but the S3 config is
+ * incomplete, instead of failing on the first file operation.
+ */
+export function createStorageService(): StorageService {
+  if (env.STORAGE_DRIVER === 's3') {
+    return new S3StorageService();
+  }
+  return new LocalStorageService();
+}
+
+/** The storage implementation for the configured driver. */
+export const storageService = createStorageService();
+
+/** Backwards-compatible direct access to the local implementation. */
 export const localStorageService = new LocalStorageService();

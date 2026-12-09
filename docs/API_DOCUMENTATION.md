@@ -10,6 +10,24 @@ Use Bearer JWT access token:
 Authorization: Bearer <accessToken>
 ```
 
+## Ownership
+Every user-scoped endpoint enforces ownership: a project, task, conversation,
+memory item, file, or approval may only be read or changed by its owner.
+Passing another user's `projectId` / `taskId` / `conversationId` returns
+`404 Not Found` (the existence of the foreign resource is not leaked).
+This applies to task creation and transitions, JARVIS chat, memory, files,
+and approval creation.
+
+## Idempotency
+- `POST /api/v1/tasks` accepts an optional `idempotencyKey`. Retrying the
+  same request with the same key (same user) returns the original task
+  instead of creating a duplicate.
+
+## Notifications
+Notifications are created automatically when a task reaches a state that
+needs the owner's attention: `COMPLETED`, `FAILED`, `WAITING_FOR_APPROVAL`,
+or `WAITING_FOR_TOOLS` (plus a `notification.created` realtime event).
+
 ### Auth endpoints
 - `POST /api/v1/auth/register` — create user
 - `POST /api/v1/auth/login` — login, returns access+refresh tokens
@@ -35,7 +53,7 @@ Authorization: Bearer <accessToken>
 - `POST /api/v1/projects`
 - `GET /api/v1/projects`
 - `GET /api/v1/projects/:id`
-- `PATCH /api/v1/projects/:id`
+- `PATCH /api/v1/projects/:id` (name, description, metadata, `status`: `ACTIVE` | `ARCHIVED` | `COMPLETED` | `FAILED`)
 
 ### Tasks
 - `POST /api/v1/tasks`
@@ -63,10 +81,23 @@ Authorization: Bearer <accessToken>
 ### Tools & Integrations
 - `GET /api/v1/tools`
 - `GET /api/v1/tools/:id`
+- `POST /api/v1/tools/sandbox/execute` — run code (node/python/shell) in an isolated Docker container; returns real stdout/stderr/exitCode/timedOut; 503 `docker_unavailable` when no daemon is reachable; 403 when `SANDBOX_ENABLED=false`
 - `GET /api/v1/integrations`
 - `GET /api/v1/integrations/:id`
 - `GET /api/v1/integrations/connections/me`
 - `POST /api/v1/integrations/:id/connect`
+
+### OAuth (Google / Slack / GitHub)
+- `GET /api/v1/oauth/:provider/authorize?integration=<id>` — redirects to the provider with a signed state token (10 min expiry)
+- `GET /api/v1/oauth/:provider/callback` — exchanges the code for tokens; tokens are AES-256-GCM encrypted and stored in the connection record (raw tokens are never stored in `credentialsRef`); requires `OAUTH_TOKEN_ENCRYPTION_KEY`
+- `GET /api/v1/oauth/:provider/status`
+- Operations on a connected integration (all require auth + own connection):
+  - `GET /api/v1/integrations/gmail/messages`, `POST /api/v1/integrations/gmail/messages` (list / send)
+  - `GET /api/v1/integrations/google-drive/files`
+  - `GET /api/v1/integrations/google-calendar/events`
+  - `GET /api/v1/integrations/github/repos`, `GET /api/v1/integrations/github/repos/:owner/:repo/file`
+  - `GET /api/v1/integrations/slack/channels`, `POST /api/v1/integrations/slack/messages`
+- Missing connection/token → 503 `oauth_not_connected`; provider 401 → `oauth_token_invalid`
 
 ### Memory
 - `GET /api/v1/memory?scope=&projectId=&agentId=&key=`
@@ -80,18 +111,19 @@ Authorization: Bearer <accessToken>
 
 ### Voice
 - `GET /api/v1/voice/status`
-- `POST /api/v1/voice/transcribe` (returns not_configured until STT provider connected)
-- `POST /api/v1/voice/synthesize` (returns not_configured until TTS provider connected)
+- `POST /api/v1/voice/transcribe` — real STT (OpenAI Whisper) when `STT_PROVIDER=openai` + `OPENAI_API_KEY`; otherwise honest `not_configured`
+- `POST /api/v1/voice/synthesize` — real TTS (OpenAI or ElevenLabs) when configured; otherwise honest `not_configured`
 
 ### Creative
 - `GET /api/v1/creative/status`
-- `POST /api/v1/creative/image/generate`
-- `POST /api/v1/creative/video/generate`
-- `POST /api/v1/creative/audio/generate`
+- `POST /api/v1/creative/image/generate` — real image generation (OpenAI dall-e-3 / Stability AI) when configured
+- `POST /api/v1/creative/video/generate` — starts a real Runway task; returns provider task id + status (async, no finished video is claimed)
+- `GET /api/v1/creative/video/tasks/:taskId` — poll a Runway task
+- `POST /api/v1/creative/audio/generate` — no provider wired yet; returns `not_configured`
 
 ### Research
 - `GET /api/v1/research/status`
-- `POST /api/v1/research/query`
+- `POST /api/v1/research/query` — real retrieval: python-research service first (when reachable), then Semantic Scholar + PubMed (keyless), SerpAPI when `SERPAPI_API_KEY` is set; honest `not_configured` when nothing is reachable
 
 ### Devices
 - `GET /api/v1/devices`

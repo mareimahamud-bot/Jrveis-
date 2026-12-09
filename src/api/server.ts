@@ -27,6 +27,7 @@ import { deviceRoutes } from './routes/devices';
 import { voiceRoutes } from './routes/voice';
 import { creativeRoutes } from './routes/creative';
 import { researchRoutes } from './routes/research';
+import { oauthRoutes } from './routes/oauth';
 import { adminRoutes } from './routes/admin';
 import { eventBus, REALTIME_CHANNEL, RealtimeEvent, EVENT_ORIGIN } from '../monitoring/events';
 import { verifyAccessToken } from '../security/jwt';
@@ -82,6 +83,7 @@ export async function buildServer(): Promise<FastifyInstance> {
         { name: 'voice' },
         { name: 'creative' },
         { name: 'research' },
+        { name: 'oauth' },
         { name: 'devices' },
         { name: 'approvals' },
         { name: 'notifications' },
@@ -135,6 +137,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await voiceRoutes(app);
   await creativeRoutes(app);
   await researchRoutes(app);
+  await oauthRoutes(app);
   await adminRoutes(app);
 
   // Socket.IO for real-time events (same HTTP server)

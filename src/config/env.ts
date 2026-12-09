@@ -22,6 +22,29 @@ const envSchema = z.object({
   STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
   STORAGE_LOCAL_ROOT: z.string().default('./storage'),
 
+  // S3-compatible object storage (used when STORAGE_DRIVER=s3).
+  S3_ENDPOINT: z.string().default(''),
+  S3_REGION: z.string().default('us-east-1'),
+  S3_BUCKET: z.string().default(''),
+  S3_ACCESS_KEY_ID: z.string().optional().default(''),
+  S3_SECRET_ACCESS_KEY: z.string().optional().default(''),
+  S3_FORCE_PATH_STYLE: z
+    .string()
+    .default('true')
+    .transform((v) => v === 'true'),
+
+  // Docker sandbox executor (used by the worker/API to run untrusted code).
+  SANDBOX_ENABLED: z
+    .string()
+    .default('true')
+    .transform((v) => v === 'true'),
+  SANDBOX_IMAGE: z.string().default('node:20-alpine'),
+  SANDBOX_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+  SANDBOX_MEMORY_MB: z.coerce.number().int().positive().default(512),
+  SANDBOX_CPUS: z.coerce.number().positive().default(1),
+  SANDBOX_NETWORK: z.string().default('none'),
+  SANDBOX_DOCKER_SOCKET: z.string().default('/var/run/docker.sock'),
+
   WORKER_CONCURRENCY: z.coerce.number().int().positive().default(5),
   TASK_DEFAULT_TIMEOUT_MS: z.coerce.number().int().positive().default(300000),
   MAX_PARALLEL_TASKS_PER_PROJECT: z.coerce.number().int().positive().default(10),
@@ -42,6 +65,30 @@ const envSchema = z.object({
   VIDEO_PROVIDER: z.string().default('none'),
   AUDIO_PROVIDER: z.string().default('none'),
   THREED_PROVIDER: z.string().default('none'),
+
+  // Voice / media provider API keys (only the configured provider's key is needed).
+  ELEVENLABS_API_KEY: z.string().optional().default(''),
+  STABILITY_API_KEY: z.string().optional().default(''),
+  RUNWAY_API_KEY: z.string().optional().default(''),
+
+  // Research provider API keys (Semantic Scholar and PubMed work without a key, at lower rate limits).
+  SERPAPI_API_KEY: z.string().optional().default(''),
+  SEMANTIC_SCHOLAR_API_KEY: z.string().optional().default(''),
+  NCBI_API_KEY: z.string().optional().default(''),
+
+  // OAuth client credentials for integrations (Google / Slack / GitHub).
+  // Tokens are stored encrypted; set OAUTH_TOKEN_ENCRYPTION_KEY to a random
+  // 32-byte hex value (openssl rand -hex 32) before enabling OAuth.
+  GOOGLE_CLIENT_ID: z.string().optional().default(''),
+  GOOGLE_CLIENT_SECRET: z.string().optional().default(''),
+  GOOGLE_REDIRECT_URI: z.string().default('http://localhost:3000/api/v1/oauth/google/callback'),
+  SLACK_CLIENT_ID: z.string().optional().default(''),
+  SLACK_CLIENT_SECRET: z.string().optional().default(''),
+  SLACK_REDIRECT_URI: z.string().default('http://localhost:3000/api/v1/oauth/slack/callback'),
+  GITHUB_CLIENT_ID: z.string().optional().default(''),
+  GITHUB_CLIENT_SECRET: z.string().optional().default(''),
+  GITHUB_REDIRECT_URI: z.string().default('http://localhost:3000/api/v1/oauth/github/callback'),
+  OAUTH_TOKEN_ENCRYPTION_KEY: z.string().optional().default(''),
 
   PYTHON_AI_URL: z.string().default('http://localhost:8001'),
   PYTHON_RESEARCH_URL: z.string().default('http://localhost:8002'),

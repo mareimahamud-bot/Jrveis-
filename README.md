@@ -2,7 +2,7 @@
 
 JARVIS is a production-oriented, extensible AI Agent Operating System backend. It is designed as the user's primary AI assistant, supreme manager, and central orchestration layer for a workforce of **500 specialized AI agent definitions** organized under **6 department managers**.
 
-This repository delivers a **real, working Phase 1–4 foundation** (plus scaffolds for later phases) with honest capability reporting: no fake tool execution, no fabricated provider success, and no hidden bypass of approvals/security.
+This repository delivers a **real, working Phase 1–12 backend** with honest capability reporting: no fake tool execution, no fabricated provider success, and no hidden bypass of approvals/security. Anything that needs a provider key or OAuth grant returns a clear `not_configured` error until it is connected.
 
 > Status date: 2026-12-09
 
@@ -39,14 +39,33 @@ This repository delivers a **real, working Phase 1–4 foundation** (plus scaffo
 - Real-time Socket.IO events (with Redis pub/sub bridge for cross-process forwarding)
 - Failure handling is explicit; worker records orchestration steps honestly (no fake external execution)
 
-### Phase 5+ scaffolds (honest, not falsely "fully functional")
-- AI Provider Gateway with real adapters for OpenAI / Anthropic / Gemini / Ollama (real HTTP calls when configured; clear errors when not)
-- Tool & Integration registries (catalog + connection records; OAuth/secret-manager integration requires configuration)
-- Voice/creative/research endpoints with explicit `not_configured` responses until real providers are connected
-- Python FastAPI service skeletons (`python-ai`, `python-research`, `python-data`, `python-media`)
-- Optional C++ native module skeleton (`native/cpp`)
-- Device gateway API for future Kotlin Android client (registration, heartbeat, approval-gated command requests)
-- Docker compose for Postgres/Redis/API/Worker
+### Phase 5 — AI Provider Gateway — implemented
+- Real adapters for OpenAI / Anthropic / Gemini / Ollama (real HTTP calls when configured; clear errors when not), with fallback across configured providers
+- Provider health reporting (`GET /api/v1/models/health`) that honestly reports unconfigured providers
+
+### Phase 6 — Tool & Integration Registry — implemented
+- Tool catalog + integration catalog with connection records
+- Real OAuth 2.0 flow (Google / Slack / GitHub): authorize URL with signed state, token exchange, AES-256-GCM encrypted token storage, Google token refresh; real operations (Gmail send/list, Drive list, Calendar list, GitHub repos, Slack channels/messages) once connected
+
+### Phase 7 — Python Services — implemented
+- Real FastAPI services: `python-ai` (Ollama/OpenAI chat + embeddings), `python-data` (CSV/JSON stats, cleaning, correlation, forecasting), `python-media` (local image/audio processing, OpenAI TTS/STT when keyed), `python-research` (Semantic Scholar + PubMed + SerpAPI retrieval)
+
+### Phase 8 — C++ Native Module — implemented
+- CMake C++20 module: text metrics (sentences, average word length, Flesch reading ease, syllable counting, top-words) with passing CTest suite
+
+### Phase 9 — Files/Workspace & Secure Execution — implemented
+- File artifact API with local storage (path-traversal protection) and a real S3-compatible adapter (`STORAGE_DRIVER=s3`, AWS SDK)
+- Docker sandbox executor: runs code (node/python/shell) in an isolated container via the Docker Engine API with timeouts, memory/CPU limits, no network by default, and real stdout/stderr/exit-code reporting (`POST /api/v1/tools/sandbox/execute`)
+
+### Phase 10 — Voice/Media — implemented (provider-keyed)
+- Real STT (OpenAI Whisper) and TTS (OpenAI, ElevenLabs) adapters; image generation (OpenAI, Stability AI); video generation (Runway, async task + status polling). All return honest `not_configured` until their provider is connected
+
+### Phase 11 — Email/Browser/Computer/Productivity — implemented (OAuth-keyed)
+- Gmail / Drive / Calendar / GitHub / Slack operations work end-to-end once OAuth is connected (see Phase 6). Browser automation remains catalog-only (Playwright adapter not bundled)
+
+### Phase 12 — Device Control Gateway — implemented
+- Device gateway API (registration, heartbeat, revoke, approval-gated command requests); the Kotlin Android client is not yet built — see `docs/ANDROID_INTEGRATION.md`
+- Docker compose for Postgres/Redis/API/Worker (+ optional MinIO and Python services)
 
 ## Architecture (high level)
 
@@ -67,8 +86,9 @@ See: `docs/ARCHITECTURE.md`, `docs/JARVIS_SYSTEM.md`, `docs/AGENT_SYSTEM.md`.
 - **Core backend:** Node.js 20+, TypeScript (strict), Fastify, Socket.IO
 - **Data:** PostgreSQL + Prisma, Redis + BullMQ
 - **AI adapters:** OpenAI / Anthropic / Gemini / Ollama (configurable)
-- **Python services:** FastAPI skeletons for AI/research/data/media
-- **C++:** optional CMake module skeleton
+- **Python services:** FastAPI services for AI/research/data/media (real endpoints, pytest suites)
+- **C++:** CMake C++20 text-metrics module with CTest
+- **Storage:** local filesystem + S3-compatible adapter; Docker sandbox executor
 - **Security:** JWT access/refresh rotation, bcrypt, Helmet, rate limiting, audit logs, RBAC
 - **Docs:** OpenAPI/Swagger at `/docs`
 
@@ -137,9 +157,11 @@ On first run, if no admin exists, JARVIS creates one using:
 - `GET /api/v1/tools`, `GET /api/v1/integrations`
 - `GET/POST /api/v1/memory`
 - `GET/POST /api/v1/files`
-- `GET /api/v1/voice/status` (STT/TTS require provider config)
-- `GET /api/v1/creative/status` (image/video/audio require provider config)
-- `GET /api/v1/research/status`
+- `GET /api/v1/voice/status` (STT/TTS work when a provider is configured: OpenAI, ElevenLabs)
+- `GET /api/v1/creative/status` (image/video work when a provider is configured: OpenAI, Stability AI, Runway)
+- `GET /api/v1/research/status` (live retrieval: python-research service, Semantic Scholar, PubMed, SerpAPI)
+- `POST /api/v1/tools/sandbox/execute` (Docker sandbox: node/python/shell with limits)
+- `GET /api/v1/oauth/:provider/authorize` + `/callback` (Google/Slack/GitHub OAuth); `GET /api/v1/integrations/:id/...` (Gmail/Drive/Calendar/GitHub/Slack operations once connected)
 - `GET/POST /api/v1/devices/*` (approval-gated command requests)
 - `GET/POST /api/v1/approvals`
 - `GET /api/v1/notifications`
@@ -169,23 +191,27 @@ See `docs/SECURITY.md`.
 
 ## Project structure
 See the repository tree and `docs/ARCHITECTURE.md`. Key locations:
-- `src/jarvis/` — JARVIS core (planner, conversation, memory)
+- `src/jarvis/` — JARVIS core (planner, conversation, memory) + voice/media/research adapters
 - `src/managers/` — 6 department managers
 - `src/agents/` — registry + 500 definitions
 - `src/providers/` — AI provider gateway/adapters
+- `src/integrations/` — integration catalog + real OAuth flow
+- `src/sandbox/` — Docker sandbox executor
+- `src/files/` — local + S3 storage adapters
 - `src/workflows/` — task state machine + task service
 - `src/queues/` — Redis/BullMQ
 - `src/api/` — REST routes + WebSocket events
-- `services/python-*` — Python service skeletons
-- `native/cpp` — optional C++ module skeleton
+- `services/python-*` — Python FastAPI services (ai, research, data, media)
+- `native/cpp` — C++20 text-metrics module
 - `docs/` — system documentation
 
-## Known limitations (current foundation)
+## Known limitations (current build)
 - LLM-backed conversation requires a configured provider (OpenAI/Anthropic/Gemini/Ollama). Without it, JARVIS responds in deterministic planning mode.
-- External tool execution (GitHub, Gmail, browser automation, image/video generation, etc.) is cataloged but not fully wired; connections require credentials and adapter implementation.
+- Voice/media/research/OAuth features require their provider keys or OAuth grants (see `.env.example`); until then they return honest `not_configured` errors — nothing is faked.
+- The Docker sandbox executor needs a Docker daemon reachable via `/var/run/docker.sock` (the worker container mounts it); it was unit-tested with a mocked transport but not yet run against a live daemon.
+- The S3 adapter is verified against a mocked client; a live smoke test against MinIO/AWS is still needed before production use.
 - Worker currently records orchestration/plan execution honestly and enforces approval/tool gates; it does not perform unsafe autonomous side effects.
-- Voice/media endpoints are API-ready but return `not_configured` until real providers are connected.
-- Android device control is backend-gateway-only; the Kotlin client must implement device-side actions using official Android APIs.
+- Android device control is backend-gateway-only; the Kotlin client is not yet built.
 
 ## License
 Internal / project-defined. Add a license before public distribution.

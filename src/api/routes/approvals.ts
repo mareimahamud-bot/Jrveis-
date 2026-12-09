@@ -4,6 +4,7 @@ import { requireAuth } from '../auth-middleware';
 import { prisma } from '../../database/prisma';
 import { badRequest, notFound } from '../errors';
 import { writeAuditLog } from '../../security/audit';
+import { assertTaskOwnedBy } from '../ownership';
 
 export async function approvalRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/approvals', { preHandler: [requireAuth] }, async (request, reply) => {
@@ -28,6 +29,9 @@ export async function approvalRoutes(app: FastifyInstance): Promise<void> {
     });
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid approval payload', parsed.error.flatten());
+
+    // An approval may only reference the caller's own task.
+    if (parsed.data.taskId) await assertTaskOwnedBy(parsed.data.taskId, auth.id);
 
     const approval = await prisma.approval.create({
       data: {

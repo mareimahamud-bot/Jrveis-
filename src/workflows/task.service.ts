@@ -5,6 +5,7 @@ import { TaskStatus, Prisma } from '@prisma/client';
 import { eventBus, makeEvent } from '../monitoring/events';
 import { writeAuditLog } from '../security/audit';
 import { enqueueTask } from '../queues/task-queue';
+import { notifyUser } from '../notifications/notification.service';
 import { logger } from '../monitoring/logger';
 
 export class TaskService {
@@ -21,7 +22,21 @@ export class TaskService {
     plan?: unknown;
     input?: unknown;
     requiresApproval?: boolean;
+    idempotencyKey?: string;
   }) {
+    // Idempotent creation: if the caller retries with the same key, return the
+    // original task instead of creating a duplicate. Scoped per user so keys
+    // never collide across users. (No DB unique constraint yet; two concurrent
+    // requests with the same key could both insert — the key is a retry guard,
+    // not a hard uniqueness guarantee.)
+    if (input.idempotencyKey) {
+      const existing = await prisma.task.findFirst({
+        where: { createdById: input.userId, idempotencyKey: input.idempotencyKey },
+        orderBy: { createdAt: 'asc' },
+      });
+      if (existing) return existing;
+    }
+
     const task = await prisma.task.create({
       data: {
         createdById: input.userId,
@@ -36,6 +51,7 @@ export class TaskService {
         plan: (input.plan as any) ?? undefined,
         input: (input.input as any) ?? undefined,
         requiresApproval: input.requiresApproval ?? false,
+        idempotencyKey: input.idempotencyKey ?? null,
         status: 'CREATED',
       },
     });
@@ -88,6 +104,27 @@ export class TaskService {
     const eventType = this.statusToEvent(to);
     if (eventType) {
       eventBus.publish(makeEvent(eventType, { taskId, status: to, message }, { userId: actor.userId ?? task.createdById, projectId: task.projectId ?? undefined, taskId }));
+    }
+
+    // Notify the task owner when the task reaches a state that needs their
+    // attention (done, failed, blocked, or waiting on their approval).
+    if (to === 'COMPLETED' || to === 'FAILED' || to === 'WAITING_FOR_APPROVAL' || to === 'WAITING_FOR_TOOLS') {
+      const type = to === 'WAITING_FOR_APPROVAL' ? 'APPROVAL' : 'TASK';
+      const title =
+        to === 'COMPLETED'
+          ? `Task completed: ${task.title}`
+          : to === 'FAILED'
+            ? `Task failed: ${task.title}`
+            : to === 'WAITING_FOR_APPROVAL'
+              ? `Task waiting for your approval: ${task.title}`
+              : `Task blocked (missing tools): ${task.title}`;
+      await notifyUser({
+        userId: task.createdById,
+        type,
+        title,
+        body: message ?? `Task "${task.title}" moved to ${to}.`,
+        data: { taskId, status: to },
+      });
     }
 
     // When a task becomes QUEUED, enqueue it for the worker.

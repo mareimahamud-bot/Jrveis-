@@ -2,7 +2,24 @@ import { FastifyInstance } from 'fastify';
 import { requireAuth } from '../auth-middleware';
 import { z } from 'zod';
 import { badRequest } from '../errors';
+import { ProviderError } from '../../jarvis/voice/provider-error';
+import {
+  transcribeAudio,
+  synthesizeSpeech,
+  fetchAudioFromUrl,
+  voiceConfigFromEnv,
+  SUPPORTED_STT_PROVIDERS,
+  SUPPORTED_TTS_PROVIDERS,
+} from '../../jarvis/voice/dispatcher';
 import { env } from '../../config/env';
+
+function providerErrorReply(reply: any, err: ProviderError) {
+  return reply.status(err.statusCode).send({
+    status: err.code,
+    message: err.message,
+    ...(err.requiredConfig ? { requiredConfig: err.requiredConfig } : {}),
+  });
+}
 
 export async function voiceRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/voice/status', { preHandler: [requireAuth] }, async (_request, reply) => {
@@ -10,13 +27,13 @@ export async function voiceRoutes(app: FastifyInstance): Promise<void> {
       stt: {
         provider: env.STT_PROVIDER,
         configured: env.STT_PROVIDER !== 'none',
-        supported: ['whisper-compatible', 'faster-whisper', 'openai-audio'],
+        supported: [...SUPPORTED_STT_PROVIDERS, 'faster-whisper (future, via python-media service)'],
         note: env.STT_PROVIDER === 'none' ? 'No STT provider configured. Set STT_PROVIDER and provider credentials before marking voice input functional.' : undefined,
       },
       tts: {
         provider: env.TTS_PROVIDER,
         configured: env.TTS_PROVIDER !== 'none',
-        supported: ['openai-tts', 'elevenlabs', 'local-tts'],
+        supported: [...SUPPORTED_TTS_PROVIDERS, 'local-tts (not implemented)'],
         note: env.TTS_PROVIDER === 'none' ? 'No TTS provider configured. Set TTS_PROVIDER and provider credentials before marking voice output functional.' : undefined,
       },
       streaming: {
@@ -37,19 +54,29 @@ export async function voiceRoutes(app: FastifyInstance): Promise<void> {
     if (!parsed.success) throw badRequest('Invalid transcription request', parsed.error.flatten());
     if (!parsed.data.audioBase64 && !parsed.data.audioUrl) throw badRequest('Provide audioBase64 or audioUrl');
 
-    if (env.STT_PROVIDER === 'none') {
-      return reply.status(503).send({
-        status: 'not_configured',
-        message: 'Speech-to-text is not configured. Connect an STT provider (e.g., Whisper-compatible/OpenAI audio/Faster-Whisper service) and set STT_PROVIDER before using transcription.',
-        requiredConfig: ['STT_PROVIDER', 'provider credentials'],
+    try {
+      let audio: Buffer;
+      if (parsed.data.audioBase64) {
+        try {
+          audio = Buffer.from(parsed.data.audioBase64, 'base64');
+        } catch {
+          throw badRequest('audioBase64 is not valid base64');
+        }
+        if (audio.length === 0) throw badRequest('audioBase64 decoded to empty audio');
+        if (audio.length > 25 * 1024 * 1024) throw badRequest('Audio exceeds the 25 MB Whisper upload limit');
+      } else {
+        audio = await fetchAudioFromUrl(parsed.data.audioUrl!);
+      }
+      const result = await transcribeAudio(voiceConfigFromEnv(), {
+        audio,
+        format: parsed.data.format,
+        language: parsed.data.language,
       });
+      return reply.send(result);
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
     }
-
-    // Adapter dispatch point: real provider call goes here when configured.
-    return reply.status(501).send({
-      status: 'provider_adapter_not_implemented_for_runtime',
-      message: `STT provider '${env.STT_PROVIDER}' is selected but no runtime adapter is wired in this build. Implement the adapter in src/jarvis/voice and connect credentials.`,
-    });
   });
 
   app.post('/api/v1/voice/synthesize', { preHandler: [requireAuth] }, async (request, reply) => {
@@ -63,17 +90,17 @@ export async function voiceRoutes(app: FastifyInstance): Promise<void> {
     const parsed = schema.safeParse(request.body);
     if (!parsed.success) throw badRequest('Invalid synthesis request', parsed.error.flatten());
 
-    if (env.TTS_PROVIDER === 'none') {
-      return reply.status(503).send({
-        status: 'not_configured',
-        message: 'Text-to-speech is not configured. Connect a TTS provider and set TTS_PROVIDER before using synthesis.',
-        requiredConfig: ['TTS_PROVIDER', 'provider credentials'],
+    try {
+      const result = await synthesizeSpeech(voiceConfigFromEnv(), {
+        text: parsed.data.text,
+        voice: parsed.data.voice,
+        speed: parsed.data.speed,
+        format: parsed.data.format,
       });
+      return reply.send(result);
+    } catch (err) {
+      if (err instanceof ProviderError) return providerErrorReply(reply, err);
+      throw err;
     }
-
-    return reply.status(501).send({
-      status: 'provider_adapter_not_implemented_for_runtime',
-      message: `TTS provider '${env.TTS_PROVIDER}' is selected but no runtime adapter is wired in this build. Implement the adapter in src/jarvis/voice and connect credentials.`,
-    });
   });
 }

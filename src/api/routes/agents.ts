@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
 import { requireAuth } from '../auth-middleware';
 import { agentRegistry } from '../../agents/registry/agent-registry';
-import { notFound } from '../errors';
+import { badRequest, notFound } from '../errors';
 
 export async function agentRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/agents', { preHandler: [requireAuth] }, async (request, reply) => {
@@ -37,7 +37,7 @@ export async function agentRoutes(app: FastifyInstance): Promise<void> {
   app.post('/api/v1/agents/route', { preHandler: [requireAuth] }, async (request, reply) => {
     const body = request.body as { goal?: string; department?: string; managerId?: string; limit?: number };
     const goal = (body?.goal ?? '').trim();
-    if (!goal) throw notFound('Goal is required');
+    if (!goal) throw badRequest('Goal is required');
     const matches = agentRegistry.route(goal, { department: body.department, managerId: body.managerId, limit: body.limit });
     return reply.send({ goal, matches });
   });
