@@ -25,7 +25,8 @@
     "prisma:studio": "prisma studio",
     "agents:generate": "tsx scripts/generate-agents.ts",
     "agents:validate": "tsx scripts/validate-agents.ts",
-    "docs:openapi": "tsx scripts/export-openapi.ts"
+    "docs:openapi": "tsx scripts/export-openapi.ts",
+    "cli": "node cli/jrveis.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1187.0",
@@ -62,5 +63,8 @@
     "tsx": "^4.19.1",
     "typescript": "^5.6.2",
     "vitest": "^2.1.1"
+  },
+  "bin": {
+    "jrveis": "cli/jrveis.mjs"
   }
 }
