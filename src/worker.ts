@@ -7,6 +7,7 @@ import { agentRegistry } from './agents/registry/agent-registry';
 import { taskService } from './workflows/task.service';
 import { eventBus, makeEvent } from './monitoring/events';
 import { TASK_QUEUE_NAME, TaskJobData } from './queues/task-queue';
+import { submitToGervizEngine } from './integrations/gerviz-engine-client';
 
 async function processTask(job: Job<TaskJobData>) {
   const { taskId, userId, projectId } = job.data;
@@ -24,6 +25,14 @@ async function processTask(job: Job<TaskJobData>) {
 
   // Mark running
   await taskService.transition(taskId, 'RUNNING', { type: 'system', id: 'worker', userId }, 'Worker started task');
+
+  // Cohesive background delegation: gerviz-engine jobs run in Python, result recorded here.
+  if (job.data.engine === 'gerviz') {
+    const result: any = await submitToGervizEngine(job.data.request ?? task.title ?? '', userId);
+    await prisma.task.update({ where: { id: taskId }, data: { output: { engine: 'gerviz', result } as any } });
+    await taskService.transition(taskId, 'COMPLETED', { type: 'system', id: 'worker', userId }, 'Gerviz engine completed task');
+    return;
+  }
 
   // Foundation worker: validates plan, records agent assignment suggestions, and marks as WAITING_FOR_APPROVAL
   // or COMPLETED for planning-only tasks. It does NOT fake external tool execution.

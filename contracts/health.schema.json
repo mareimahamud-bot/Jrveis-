@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"Health","type":"object","required":["status","service","timestamp"],"properties":{"status":{"enum":["ok","ready","degraded"]},"service":{"type":"string"},"timestamp":{"type":"string","format":"date-time"},"checks":{"type":"object"}}}

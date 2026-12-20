@@ -10,6 +10,8 @@ export interface TaskJobData {
   userId: string;
   projectId?: string | null;
   reason?: string;
+  engine?: 'ts' | 'gerviz';
+  request?: string;
 }
 
 let _queue: Queue<TaskJobData> | null = null;

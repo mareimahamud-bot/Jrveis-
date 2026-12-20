@@ -60,6 +60,7 @@ services:
     environment:
       DATABASE_URL: postgresql://jarvis:jarvis@postgres:5432/jarvis?schema=public
       REDIS_URL: redis://redis:6379
+      GERVIZ_ENGINE_URL: http://gerviz-engine:8000
     ports:
       - "3000:3000"
     depends_on:
@@ -82,6 +83,7 @@ services:
     environment:
       DATABASE_URL: postgresql://jarvis:jarvis@postgres:5432/jarvis?schema=public
       REDIS_URL: redis://redis:6379
+      GERVIZ_ENGINE_URL: http://gerviz-engine:8000
     depends_on:
       postgres:
         condition: service_healthy

@@ -90,6 +90,7 @@ const envSchema = z.object({
   GITHUB_REDIRECT_URI: z.string().default('http://localhost:3000/api/v1/oauth/github/callback'),
   OAUTH_TOKEN_ENCRYPTION_KEY: z.string().optional().default(''),
 
+  GERVIZ_ENGINE_URL: z.string().default('http://localhost:8000'),
   PYTHON_AI_URL: z.string().default('http://localhost:8001'),
   PYTHON_RESEARCH_URL: z.string().default('http://localhost:8002'),
   PYTHON_DATA_URL: z.string().default('http://localhost:8003'),

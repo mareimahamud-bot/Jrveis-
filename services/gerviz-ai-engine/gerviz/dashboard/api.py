@@ -51,6 +51,11 @@ def create_app(engine: Optional[GervizEngine] = None) -> FastAPI:
     def index():
         return FileResponse(_STATIC / "index.html")
 
+    @app.get("/health")
+    def health_root():
+        from datetime import datetime, timezone
+        return {"status": "ok", "service": "gerviz-ai-engine", "timestamp": datetime.now(timezone.utc).isoformat()}
+
     # -- data -------------------------------------------------------------
     @app.get("/api/agents")
     def agents() -> Dict[str, Any]:

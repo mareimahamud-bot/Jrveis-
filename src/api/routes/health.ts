@@ -2,6 +2,7 @@ import { FastifyInstance } from 'fastify';
 import { prisma } from '../../database/prisma';
 import { redis } from '../../queues/redis';
 import { env } from '../../config/env';
+import { gervizEngineHealth } from '../../integrations/gerviz-engine-client';
 
 export async function healthRoutes(app: FastifyInstance): Promise<void> {
   app.get('/health', async (_request, reply) => {
@@ -27,6 +28,7 @@ export async function healthRoutes(app: FastifyInstance): Promise<void> {
       checks.redis = { ok: false, latencyMs: Date.now() - redisStart, error: err?.message ?? 'redis error' };
     }
 
+    checks.gervizEngine = await gervizEngineHealth();
     const allOk = Object.values(checks).every((c) => c.ok);
     return reply.code(allOk ? 200 : 503).send({
       status: allOk ? 'ready' : 'degraded',
