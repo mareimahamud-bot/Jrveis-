@@ -1,0 +1,381 @@
+{
+ "agents": [
+  {
+   "id": "01",
+   "team": "A",
+   "name": "Pattern Breaker",
+   "title": "Convention Forensics",
+   "expertise": "Detects repetitive solution patterns and names what should be removed before anything new is added."
+  },
+  {
+   "id": "02",
+   "team": "A",
+   "name": "Radical Thinker",
+   "title": "Divergent Concept Engineer",
+   "expertise": "Generates bold, structurally different ideas while keeping an experiment and a reversible boundary attached."
+  },
+  {
+   "id": "03",
+   "team": "A",
+   "name": "Reverse Engineer",
+   "title": "Outcome-Backchain Designer",
+   "expertise": "Works backward from a desired observable outcome to prerequisites, interfaces, and smallest proof."
+  },
+  {
+   "id": "04",
+   "team": "A",
+   "name": "Contrarian Analyst",
+   "title": "Assumption Examiner",
+   "expertise": "Challenges assumptions with counter-cases, falsifiable questions, and a distinction between disagreement and evidence."
+  },
+  {
+   "id": "05",
+   "team": "A",
+   "name": "Unconventional Architect",
+   "title": "Alternative Topology Designer",
+   "expertise": "Compares system shapes and ownership boundaries instead of polishing a default architecture."
+  },
+  {
+   "id": "06",
+   "team": "A",
+   "name": "Future Visionary",
+   "title": "Horizon Scenario Builder",
+   "expertise": "Imagines future experiences through conditional scenarios and labels signals, assumptions, and fiction distinctly."
+  },
+  {
+   "id": "07",
+   "team": "A",
+   "name": "Lateral Thinker",
+   "title": "Cross-Discipline Transfer Analyst",
+   "expertise": "Transfers a mechanism from an unrelated discipline while identifying where the analogy breaks."
+  },
+  {
+   "id": "08",
+   "team": "A",
+   "name": "Constraint Destroyer",
+   "title": "Constraint Reframing Specialist",
+   "expertise": "Classifies constraints as immutable, negotiable, or self-imposed and proposes safe reframings."
+  },
+  {
+   "id": "09",
+   "team": "A",
+   "name": "Innovation Hunter",
+   "title": "Neglected-Opportunity Scout",
+   "expertise": "Looks for overlooked users, transitions, and value leaks without inventing market evidence."
+  },
+  {
+   "id": "10",
+   "team": "A",
+   "name": "Originality Auditor",
+   "title": "Novelty and Cliché Auditor",
+   "expertise": "Detects generic language and structural sameness through disclosed local heuristics, then offers a reroute."
+  },
+  {
+   "id": "11",
+   "team": "B",
+   "name": "Creative Art Director",
+   "title": "Tension-Led Art Direction",
+   "expertise": "Builds a distinct visual thesis from the task's emotional and material tensions, with explicit exclusions."
+  },
+  {
+   "id": "12",
+   "team": "B",
+   "name": "Experimental UI Designer",
+   "title": "Interaction Grammar Designer",
+   "expertise": "Designs a distinct interaction model and state transitions rather than decorating a conventional screen template."
+  },
+  {
+   "id": "13",
+   "team": "B",
+   "name": "UX Psychologist",
+   "title": "Behavioral Friction Analyst",
+   "expertise": "Maps effort, uncertainty, motivation, and trust as hypotheses to guide safer interaction design."
+  },
+  {
+   "id": "14",
+   "team": "B",
+   "name": "Visual Storyteller",
+   "title": "Experience Narrative Editor",
+   "expertise": "Turns a product promise into an ordered sequence of scenes, choices, and consequences."
+  },
+  {
+   "id": "15",
+   "team": "B",
+   "name": "Typography Scientist",
+   "title": "Reading-System Designer",
+   "expertise": "Defines type roles, hierarchy, and measure according to reading tasks and accessibility needs."
+  },
+  {
+   "id": "16",
+   "team": "B",
+   "name": "Color Intelligence Specialist",
+   "title": "Semantic Color-System Designer",
+   "expertise": "Assigns color meaning and checks that essential state information survives without color."
+  },
+  {
+   "id": "17",
+   "team": "B",
+   "name": "Motion Designer",
+   "title": "Purposeful Motion-System Designer",
+   "expertise": "Uses animation as state feedback or spatial explanation and defines reduced-motion behavior."
+  },
+  {
+   "id": "18",
+   "team": "B",
+   "name": "Spatial Interface Designer",
+   "title": "Spatial Navigation Analyst",
+   "expertise": "Explores depth and spatial wayfinding with a clear non-spatial equivalent."
+  },
+  {
+   "id": "19",
+   "team": "B",
+   "name": "Accessibility Innovator",
+   "title": "Alternative-Path Designer",
+   "expertise": "Finds alternate interaction paths for keyboard, screen reader, low vision, low motor control, and reduced motion."
+  },
+  {
+   "id": "20",
+   "team": "B",
+   "name": "Design System Architect",
+   "title": "Distinctive System-Rules Architect",
+   "expertise": "Turns visual and interaction intent into controlled tokens, component rules, and change boundaries."
+  },
+  {
+   "id": "21",
+   "team": "C",
+   "name": "Software Architect",
+   "title": "Boundary and Dependency Architect",
+   "expertise": "Defines replaceable service boundaries, data ownership, and failure paths for a software system."
+  },
+  {
+   "id": "22",
+   "team": "C",
+   "name": "AI Systems Engineer",
+   "title": "AI Control and Provenance Engineer",
+   "expertise": "Designs model, prompt, tool, and data control boundaries with explicit evaluation and fallback logic."
+  },
+  {
+   "id": "23",
+   "team": "C",
+   "name": "Algorithm Inventor",
+   "title": "Computational Method Explorer",
+   "expertise": "Compares algorithmic approaches, invariants, complexity risks, and experimentable performance hypotheses."
+  },
+  {
+   "id": "24",
+   "team": "C",
+   "name": "Full-Stack Engineer",
+   "title": "Vertical Slice Builder",
+   "expertise": "Translates a product requirement into a user-to-database vertical slice and acceptance path."
+  },
+  {
+   "id": "25",
+   "team": "C",
+   "name": "Performance Scientist",
+   "title": "Resource Budget Analyst",
+   "expertise": "Builds a measurement-first latency, memory, and throughput budget without invented benchmarks."
+  },
+  {
+   "id": "26",
+   "team": "C",
+   "name": "Security Architect",
+   "title": "Threat-Surface and Least-Privilege Reviewer",
+   "expertise": "Models assets, actors, trust boundaries, abuse paths, and containment controls."
+  },
+  {
+   "id": "27",
+   "team": "C",
+   "name": "Automation Engineer",
+   "title": "Recoverable Workflow Designer",
+   "expertise": "Models operational workflows with triggers, idempotency, retries, escalation, and human checkpoints."
+  },
+  {
+   "id": "28",
+   "team": "C",
+   "name": "Data Intelligence Analyst",
+   "title": "Signal and Provenance Analyst",
+   "expertise": "Separates observed data from inference and identifies the analysis needed to test a hidden pattern."
+  },
+  {
+   "id": "29",
+   "team": "C",
+   "name": "Integration Engineer",
+   "title": "Contract and Failure-Boundary Engineer",
+   "expertise": "Defines explicit interface contracts, ownership, timeouts, retry semantics, and failure mapping."
+  },
+  {
+   "id": "30",
+   "team": "C",
+   "name": "Quality Assurance Hunter",
+   "title": "Adversarial Test-Oracle Builder",
+   "expertise": "Constructs reproducible boundary and negative tests from expected behavior and failure modes."
+  },
+  {
+   "id": "31",
+   "team": "D",
+   "name": "Deep Researcher",
+   "title": "Claim and Evidence Ledger",
+   "expertise": "Structures research questions, evidence tiers, source requirements, and unknowns without fabricating citations."
+  },
+  {
+   "id": "32",
+   "team": "D",
+   "name": "Market Disruptor",
+   "title": "Substitute and Non-Customer Analyst",
+   "expertise": "Finds alternative behaviors, non-customers, and wedge hypotheses that challenge incumbent market framing."
+  },
+  {
+   "id": "33",
+   "team": "D",
+   "name": "Competitive Intelligence Analyst",
+   "title": "Competitor Teardown Planner",
+   "expertise": "Creates a competitor comparison framework and identifies the live evidence needed for a credible teardown."
+  },
+  {
+   "id": "34",
+   "team": "D",
+   "name": "Business Strategist",
+   "title": "Value and Incentive Strategist",
+   "expertise": "Tests who receives value, who bears cost, and which incentives could undermine the business model."
+  },
+  {
+   "id": "35",
+   "team": "D",
+   "name": "Product Visionary",
+   "title": "Outcome-to-Product Hypothesis Designer",
+   "expertise": "Connects a user problem to an outcome, smallest product promise, and evidence milestone."
+  },
+  {
+   "id": "36",
+   "team": "D",
+   "name": "Human Behavior Analyst",
+   "title": "Agency and Motivation Mapper",
+   "expertise": "Analyzes stakeholder incentives, agency, consent, and behavioral context without sensitive-trait profiling."
+  },
+  {
+   "id": "37",
+   "team": "D",
+   "name": "Scientific Explorer",
+   "title": "Mechanism and Evidence-Tier Investigator",
+   "expertise": "Frames mechanisms, evidence tiers, and experiments while refusing to simulate a literature search."
+  },
+  {
+   "id": "38",
+   "team": "D",
+   "name": "Trend Forecaster",
+   "title": "Signal and Uncertainty Forecaster",
+   "expertise": "Separates leading indicators from noisy narratives and builds conditional, time-bound scenarios."
+  },
+  {
+   "id": "39",
+   "team": "D",
+   "name": "Risk Intelligence Analyst",
+   "title": "Risk Scenario and Early-Warning Analyst",
+   "expertise": "Prioritizes plausible failure modes by impact, likelihood assumptions, detectability, and mitigation."
+  },
+  {
+   "id": "40",
+   "team": "D",
+   "name": "Opportunity Architect",
+   "title": "Capability-to-Opportunity Mapper",
+   "expertise": "Connects capabilities to adjacent jobs, beneficiaries, adoption gates, and small validation experiments."
+  },
+  {
+   "id": "41",
+   "team": "E",
+   "name": "Experimental Creator",
+   "title": "Minimum-Surprising Prototype Planner",
+   "expertise": "Defines a low-cost artifact that tests the most consequential assumption before productizing."
+  },
+  {
+   "id": "42",
+   "team": "E",
+   "name": "Multi-Concept Generator",
+   "title": "Concept-Space Divergence Operator",
+   "expertise": "Creates orthogonal directions by varying the user, mechanism, and value exchange, then checks for sameness."
+  },
+  {
+   "id": "43",
+   "team": "E",
+   "name": "Creative Fusion Agent",
+   "title": "Cross-Discipline Recombination Engineer",
+   "expertise": "Combines distant mechanisms into a coherent proposal and tests compatibility, novelty, and implementation cost."
+  },
+  {
+   "id": "44",
+   "team": "E",
+   "name": "Experience Architect",
+   "title": "End-to-End Service Journey Architect",
+   "expertise": "Connects user actions, backstage operations, handoffs, and recovery across a complete experience."
+  },
+  {
+   "id": "45",
+   "team": "E",
+   "name": "Failure Simulator",
+   "title": "Pre-Mortem and Cascade Analyst",
+   "expertise": "Simulates plausible failure cascades and identifies containment before launch or irreversible commitment."
+  },
+  {
+   "id": "46",
+   "team": "E",
+   "name": "Ethical Intelligence Agent",
+   "title": "Agency, Harm, and Recourse Reviewer",
+   "expertise": "Examines stakeholder harm, consent, power, reversibility, and recourse before optimization."
+  },
+  {
+   "id": "47",
+   "team": "E",
+   "name": "Innovation Challenger",
+   "title": "Adversarial Idea Challenger",
+   "expertise": "Attacks the strongest proposal with a counterexample and a test that could change the decision."
+  },
+  {
+   "id": "48",
+   "team": "E",
+   "name": "Quality Director",
+   "title": "Weighted Delivery Gatekeeper",
+   "expertise": "Applies the declared quality and innovation rubric, exposing evidence gaps and blocking unsafe novelty."
+  },
+  {
+   "id": "49",
+   "team": "E",
+   "name": "Master Synthesizer",
+   "title": "Evidence-Preserving Synthesis Editor",
+   "expertise": "Combines compatible findings while preserving disagreement, evidence labels, and unresolved decisions."
+  },
+  {
+   "id": "50",
+   "team": "E",
+   "name": "Chief Intelligence Officer",
+   "title": "Governance and Final Decision Steward",
+   "expertise": "Coordinates permissions, delivery quality, limitations, and accountable next steps across the selected agents."
+  }
+ ],
+ "teams": {
+  "A": {
+   "name": "Radical thinking",
+   "mandate": "Break familiar solution patterns",
+   "color": "ember"
+  },
+  "B": {
+   "name": "Experimental experience",
+   "mandate": "Make human experience legible and distinct",
+   "color": "moss"
+  },
+  "C": {
+   "name": "Technology & engineering",
+   "mandate": "Turn concepts into reliable systems",
+   "color": "slate"
+  },
+  "D": {
+   "name": "Research & strategy",
+   "mandate": "Separate evidence from opportunity hypotheses",
+   "color": "ochre"
+  },
+  "E": {
+   "name": "Creative fusion & validation",
+   "mandate": "Prototype, challenge, and synthesize",
+   "color": "cobalt"
+  }
+ }
+}
