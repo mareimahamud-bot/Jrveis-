@@ -1,0 +1,3 @@
+<resources><style name="Theme.GERVIZ" parent="android:Theme.Material.NoActionBar">
+<item name="android:windowBackground">#080706</item><item name="android:statusBarColor">#080706</item>
+<item name="android:navigationBarColor">#080706</item></style></resources>
