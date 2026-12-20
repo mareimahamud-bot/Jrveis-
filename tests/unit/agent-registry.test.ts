@@ -3,21 +3,21 @@ import { AgentRegistry } from '../../src/agents/registry/agent-registry';
 import path from 'path';
 
 describe('agent registry', () => {
-  it('loads 500 agents from definitions', () => {
+  it('loads 550 agents from definitions', () => {
     const registry = new AgentRegistry();
     // Force load by pointing CWD resolution via default candidates; test runs from project root.
     registry.load();
     const status = registry.getStatus();
-    expect(status.total).toBe(500);
-    expect(status.enabled).toBe(500);
+    expect(status.total).toBe(550);
+    expect(status.enabled).toBe(550);
     expect(status.error).toBeNull();
   });
 
-  it('has 25 departments and 6 managers', () => {
+  it('has 30 departments and 6 managers', () => {
     const registry = new AgentRegistry();
     registry.load();
     const departments = registry.getDepartments();
-    expect(departments.length).toBe(25);
+    expect(departments.length).toBe(30);
     const managers = new Set(departments.map((d) => d.managerId));
     expect(managers.size).toBe(6);
     expect(Array.from(managers).sort()).toEqual([

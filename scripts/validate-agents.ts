@@ -37,8 +37,8 @@ function main() {
   console.log(`Managers: ${Array.from(managers).join(', ')}`);
   console.log(`Enabled: ${agents.filter((a) => a.enabled).length}`);
 
-  if (agents.length !== 500) errors.push(`Expected 500 agents, found ${agents.length}`);
-  if (departments.size !== 25) errors.push(`Expected 25 departments, found ${departments.size}`);
+  if (agents.length !== 550) errors.push(`Expected 550 agents, found ${agents.length}`);
+  if (departments.size !== 30) errors.push(`Expected 30 departments, found ${departments.size}`);
   if (managers.size !== 6) errors.push(`Expected 6 managers, found ${managers.size} (${Array.from(managers).join(', ')})`);
 
   if (errors.length > 0) {

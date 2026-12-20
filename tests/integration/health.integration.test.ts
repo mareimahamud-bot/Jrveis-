@@ -16,6 +16,6 @@ describe('integration smoke (no external services)', () => {
     const p = path.resolve(process.cwd(), 'src/agents/definitions/agents.json');
     expect(fs.existsSync(p)).toBe(true);
     const data = JSON.parse(fs.readFileSync(p, 'utf-8'));
-    expect(data.totalAgents).toBe(500);
+    expect(data.totalAgents).toBe(550);
   });
 });

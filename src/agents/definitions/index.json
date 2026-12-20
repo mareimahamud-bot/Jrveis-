@@ -1,5 +1,5 @@
 {
-  "total": 500,
+  "total": 550,
   "agents": [
     {
       "id": "A-01",
@@ -3498,6 +3498,356 @@
       "id": "Y-20",
       "name": "Audit and Trace Specialist",
       "department": "ai-orchestration-quality",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-01",
+      "name": "Pattern Breaker",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-02",
+      "name": "Radical Thinker",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-03",
+      "name": "Reverse Engineer",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-04",
+      "name": "Contrarian Analyst",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-05",
+      "name": "Unconventional Architect",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-06",
+      "name": "Future Visionary",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-07",
+      "name": "Lateral Thinker",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-08",
+      "name": "Constraint Destroyer",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-09",
+      "name": "Innovation Hunter",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-10",
+      "name": "Originality Auditor",
+      "department": "innovation-radical-thinking",
+      "managerId": "research-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-11",
+      "name": "Creative Art Director",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-12",
+      "name": "Experimental UI Designer",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-13",
+      "name": "UX Psychologist",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-14",
+      "name": "Visual Storyteller",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-15",
+      "name": "Typography Scientist",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-16",
+      "name": "Color Intelligence Specialist",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-17",
+      "name": "Motion Designer",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-18",
+      "name": "Spatial Interface Designer",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-19",
+      "name": "Accessibility Innovator",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-20",
+      "name": "Design System Architect",
+      "department": "innovation-experimental-design",
+      "managerId": "creative-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-21",
+      "name": "Software Architect",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-22",
+      "name": "AI Systems Engineer",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-23",
+      "name": "Algorithm Inventor",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-24",
+      "name": "Full-Stack Engineer",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-25",
+      "name": "Performance Scientist",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-26",
+      "name": "Security Architect",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-27",
+      "name": "Automation Engineer",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-28",
+      "name": "Data Intelligence Analyst",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-29",
+      "name": "Integration Engineer",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-30",
+      "name": "Quality Assurance Hunter",
+      "department": "innovation-technology",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-31",
+      "name": "Deep Researcher",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-32",
+      "name": "Market Disruptor",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-33",
+      "name": "Competitive Intelligence Analyst",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-34",
+      "name": "Business Strategist",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-35",
+      "name": "Product Visionary",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-36",
+      "name": "Human Behavior Analyst",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-37",
+      "name": "Scientific Explorer",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-38",
+      "name": "Trend Forecaster",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-39",
+      "name": "Risk Intelligence Analyst",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-40",
+      "name": "Opportunity Architect",
+      "department": "innovation-research-strategy",
+      "managerId": "business-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-41",
+      "name": "Experimental Creator",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-42",
+      "name": "Multi-Concept Generator",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-43",
+      "name": "Creative Fusion Agent",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-44",
+      "name": "Experience Architect",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-45",
+      "name": "Failure Simulator",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-46",
+      "name": "Ethical Intelligence Agent",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-47",
+      "name": "Innovation Challenger",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-48",
+      "name": "Quality Director",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-49",
+      "name": "Master Synthesizer",
+      "department": "innovation-fusion-validation",
+      "managerId": "development-manager",
+      "enabled": true
+    },
+    {
+      "id": "INN-50",
+      "name": "Chief Intelligence Officer",
+      "department": "innovation-fusion-validation",
       "managerId": "development-manager",
       "enabled": true
     }

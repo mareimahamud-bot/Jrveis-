@@ -8,6 +8,10 @@ const copies = [
     to: path.join(root, 'dist/agents/definitions/agents.json'),
   },
   {
+    from: path.join(root, 'src/agents/innovation/innovation-agents.json'),
+    to: path.join(root, 'dist/agents/innovation/innovation-agents.json'),
+  },
+  {
     from: path.join(root, 'src/agents/definitions/index.json'),
     to: path.join(root, 'dist/agents/definitions/index.json'),
   },
