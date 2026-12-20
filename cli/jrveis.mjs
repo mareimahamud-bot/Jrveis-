@@ -8,7 +8,7 @@ let cfg = { backend: process.env.JRVEIS_BACKEND_URL || 'http://127.0.0.1:3000', 
 try { Object.assign(cfg, JSON.parse(fs.readFileSync(CFG, 'utf8'))); } catch {}
 const save = () => { fs.mkdirSync(CFG_DIR, { recursive: true }); fs.writeFileSync(CFG, JSON.stringify(cfg, null, 2), { mode: 0o600 }); };
 const mask = k => k ? k.slice(0, 3) + '…' + k.slice(-4) : '(none)';
-const DEFAULT_MODELS = { openai: 'gpt-4o-mini', anthropic: 'claude-sonnet-4-5', gemini: 'gemini-2.5-flash', openrouter: 'openai/gpt-4o-mini' };
+const DEFAULT_MODELS = { openai: 'gpt-4o-mini', anthropic: 'claude-sonnet-4-5', gemini: 'gemini-3.5-flash-lite', openrouter: 'openai/gpt-4o-mini' };
 async function api(p, opts = {}) {
   const r = await fetch(cfg.backend + p, { ...opts, headers: { 'content-type': 'application/json', ...(cfg.token ? { authorization: 'Bearer ' + cfg.token } : {}), ...(opts.headers || {}) } });
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }

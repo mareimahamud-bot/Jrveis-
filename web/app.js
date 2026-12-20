@@ -2,7 +2,7 @@
 const term=document.getElementById('term'),input=document.getElementById('input');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('jrveis.'+k))??d}catch{return d}},set(k,v){localStorage.setItem('jrveis.'+k,JSON.stringify(v))}};
 let provider=store.get('provider','openai'),keys=store.get('keys',{}),token=store.get('token',''),model=store.get('model','');
-const MODELS={openai:'gpt-4o-mini',anthropic:'claude-sonnet-4-5',gemini:'gemini-2.5-flash',openrouter:'openai/gpt-4o-mini'};
+const MODELS={openai:'gpt-4o-mini',anthropic:'claude-sonnet-4-5',gemini:'gemini-3.5-flash-lite',openrouter:'openai/gpt-4o-mini'};
 const print=(t,c='')=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;term.appendChild(d);term.scrollTop=term.scrollHeight};
 const mask=k=>k?k.slice(0,3)+'…'+k.slice(-4):'(none)';
 async function api(p,opts={}){const r=await fetch('/api/proxy'+p,{...opts,headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||j.error||r.status);return j}
