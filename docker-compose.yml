@@ -49,6 +49,20 @@ services:
       - jarvis_minio:/data
     profiles: ["storage"]
 
+  gerviz-engine:
+    build:
+      context: ./services/gerviz-ai-engine
+      dockerfile: Dockerfile
+    container_name: jarvis-gerviz-engine
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
   api:
     build:
       context: .
