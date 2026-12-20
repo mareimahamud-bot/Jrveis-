@@ -13,7 +13,7 @@ async function direct(msg){const key=keys[provider];if(!key)throw new Error(`No 
  const base=provider==='openrouter'?'https://openrouter.ai/api/v1':'https://api.openai.com/v1';
  const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify({model:m,messages:[{role:'user',content:msg}]})});const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j.choices[0].message.content}
 const HELP=`/help  /status  /health  /agents [search]  /login <email> <password>  /logout
-/key <provider> <key>  /provider <name>  /model [name]  /tasks  /clear
+/key <provider> <key>  /key <provider> delete  /provider <name>  /model [name]  /tasks  /clear
 Anything else is a chat message (backend if logged in, else your provider key).`;
 async function handle(line){const[cmd,...rest]=line.split(/\s+/),arg=rest.join(' ');
  switch(cmd){
@@ -23,7 +23,7 @@ async function handle(line){const[cmd,...rest]=line.split(/\s+/),arg=rest.join('
   case '/health':return JSON.stringify(await api('/health/ready'),null,2);
   case '/provider':if(!MODELS[arg])throw new Error('openai|anthropic|gemini|openrouter');provider=arg;model='';store.set('provider',provider);store.set('model','');return 'provider = '+arg;
   case '/model':if(arg){model=arg;store.set('model',model)}return 'model = '+(model||MODELS[provider]);
-  case '/key':{const[p,k]=rest;if(!MODELS[p]||!k)throw new Error('usage: /key <provider> <key>');keys[p]=k;provider=p;store.set('keys',keys);store.set('provider',p);return `${p} key saved (${mask(k)}), provider = ${p}`}
+  case '/key':{const[p,k]=rest;if(!MODELS[p]||!k)throw new Error('usage: /key <provider> <key> or /key <provider> delete');if(k==='delete'){delete keys[p];store.set('keys',keys);return `${p} key deleted`}keys[p]=k;provider=p;store.set('keys',keys);store.set('provider',p);return `${p} key saved (${mask(k)}), provider = ${p}`}
   case '/login':{const[email,password]=rest;const j=await api('/api/v1/auth/login',{method:'POST',body:JSON.stringify({email,password})});token=j.token||j.accessToken||j.data?.token||'';if(!token)throw new Error('no token in response');store.set('token',token);return 'logged in as '+email}
   case '/logout':token='';store.set('token','');return 'logged out';
   case '/tasks':return JSON.stringify(await api('/api/v1/tasks'),null,2).slice(0,4000);

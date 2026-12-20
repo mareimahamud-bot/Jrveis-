@@ -38,6 +38,7 @@ const HELP = `Commands:
   /login <email> <pass>  login to JRVEIS backend
   /logout                clear backend session
   /key <provider> <key>  save API key (openai|anthropic|gemini|openrouter), stored ~/.jrveis/config.json (0600)
+  /key <provider> delete remove saved API key for that provider
   /provider <name>       switch provider
   /model [name]          show/set model
   /backend <url>         set backend URL
@@ -55,7 +56,7 @@ async function handle(line) {
     case '/backend': cfg.backend = arg; save(); return 'backend = ' + arg;
     case '/provider': if (!DEFAULT_MODELS[arg]) throw new Error('provider must be openai|anthropic|gemini|openrouter'); cfg.provider = arg; cfg.model = ''; save(); return 'provider = ' + arg;
     case '/model': if (arg) { cfg.model = arg; save(); } return 'model = ' + (cfg.model || DEFAULT_MODELS[cfg.provider]);
-    case '/key': { const [p, k] = rest; if (!DEFAULT_MODELS[p] || !k) throw new Error('usage: /key <provider> <key>'); cfg.keys[p] = k; cfg.provider = p; save(); return `${p} key saved (${mask(k)}), provider switched to ${p}`; }
+    case '/key': { const [p, k] = rest; if (!DEFAULT_MODELS[p] || !k) throw new Error('usage: /key <provider> <key>  or  /key <provider> delete'); if (k === 'delete') { delete cfg.keys[p]; save(); return `${p} key deleted`; } cfg.keys[p] = k; cfg.provider = p; save(); return `${p} key saved (${mask(k)}), provider switched to ${p}`; }
     case '/login': { const [email, password] = rest; const j = await api('/api/v1/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); cfg.token = j.token || j.accessToken || j.data?.token || ''; if (!cfg.token) throw new Error('login ok but no token in response'); save(); return 'logged in as ' + email; }
     case '/logout': cfg.token = ''; save(); return 'logged out';
     case '/tasks': return JSON.stringify(await api('/api/v1/tasks'), null, 2).slice(0, 4000);
