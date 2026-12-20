@@ -1,2 +1,3 @@
 <resources><string name="app_name">جيرفيز</string><string name="home">الرئيسية</string><string name="chat">المحادثة</string>
-<string name="agents">الوكلاء</string><string name="tasks">المهام</string><string name="profile">الملف</string></resources>
+<string name="agents">الوكلاء</string><string name="tasks">المهام</string><string name="profile">الملف</string>    <string name="accessibility_description">يسمح لـ GERVIZ، بموافقتك فقط، بقراءة الشاشة وتنفيذ النقر والكتابة والتنقل الذي تأذن به.</string>
+</resources>

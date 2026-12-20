@@ -1,2 +1,3 @@
 <resources><string name="app_name">GERVIZ</string><string name="home">Home</string><string name="chat">Chat</string>
-<string name="agents">Agents</string><string name="tasks">Tasks</string><string name="profile">Profile</string></resources>
+<string name="agents">Agents</string><string name="tasks">Tasks</string><string name="profile">Profile</string>    <string name="accessibility_description">Allows GERVIZ, only with your approval, to read the screen and perform taps, typing and navigation you authorize.</string>
+</resources>

@@ -3,6 +3,7 @@ import retrofit2.http.*
 /** Endpoints verified in existing JRVEIS backend source (Fastify). Base URL is user-configured; no secrets in code. */
 interface GervizApi {
     @GET("health") suspend fun health(): Map<String, Any>
+    @GET("health/ready") suspend fun healthReady(): Map<String, Any>
     @POST("api/v1/auth/login") suspend fun login(@Body body: LoginRequest): AuthResponse
     @POST("api/v1/auth/register") suspend fun register(@Body body: LoginRequest): AuthResponse
     @GET("api/v1/auth/me") suspend fun me(): Map<String, Any>
