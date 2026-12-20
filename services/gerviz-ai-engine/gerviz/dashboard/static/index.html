@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gerviz — Administrator Dashboard</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922;
+    --bad:#f85149; --violet:#bc8cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+         padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--line);
+         position:sticky;top:0;z-index:5}
+  header h1{font-size:17px;margin:0;letter-spacing:.4px}
+  header .tag{font-size:11px;color:var(--muted);border:1px solid var(--line);
+              padding:2px 8px;border-radius:10px}
+  main{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+       gap:14px;padding:18px 22px 40px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+          padding:14px 16px;min-width:0}
+  section.wide{grid-column:1/-1}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+     margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .kpi{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kpi .v{font-size:22px;font-weight:600}
+  .kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);
+        vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}
+  tr:hover td{background:#1c2129}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;
+        border:1px solid var(--line)}
+  .active,.available,.completed,.ok{color:var(--ok);border-color:#1f6f32}
+  .inactive,.rejected,.failed,.bad{color:var(--bad);border-color:#6e2320}
+  .pending,.proposed,.running,.warn{color:var(--warn);border-color:#6b5316}
+  .developing,.testing,.validated,.pending_approval,.completed_with_warnings{color:var(--accent);border-color:#1f4a75}
+  .muted{color:var(--muted)}
+  .bar{height:8px;background:#0d1117;border:1px solid var(--line);border-radius:6px;
+       overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--violet))}
+  button{background:#21262d;color:var(--text);border:1px solid var(--line);
+         border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+  input,textarea{background:#0d1117;color:var(--text);border:1px solid var(--line);
+         border-radius:6px;padding:7px 9px;width:100%;font:inherit}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .log{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0d1117;
+       border:1px solid var(--line);border-radius:8px;padding:10px;max-height:240px;
+       overflow:auto;white-space:pre-wrap;color:#9ecbff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}}
+  .dim{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚙️ Gerviz Autonomous Engine — Admin Dashboard</h1>
+  <span class="tag" id="health">connecting…</span>
+  <span class="tag" id="clock"></span>
+  <div style="flex:1"></div>
+  <button class="primary" onclick="runTask()">▶ Run sample task</button>
+  <button onclick="runCycle()">♻ Improvement cycle</button>
+  <button onclick="approveAll()">✔ Approve pending</button>
+  <button onclick="refresh()">↻ Refresh</button>
+</header>
+
+<main>
+  <section class="wide">
+    <h2>System overview</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Autonomous task request
+      <span class="muted" style="text-transform:none">— full 10-stage workflow</span>
+    </h2>
+    <textarea id="req" rows="2">Build me a complete website with an integrated payment system</textarea>
+    <div class="row">
+      <input id="cust" placeholder="customer id (tenant)" value="acme-corp" style="max-width:240px" />
+      <button class="primary" onclick="runTask()">Execute</button>
+    </div>
+    <div class="log" id="tasklog" style="margin-top:10px">ready.</div>
+  </section>
+
+  <section class="wide">
+    <h2>40 specialized agents <span id="agentstats" class="muted"></span></h2>
+    <div style="max-height:340px;overflow:auto">
+      <table id="agents">
+        <thead><tr><th>ID</th><th>Agent</th><th>Group</th><th>Capabilities</th>
+          <th>Tools</th><th>Status</th><th>Tasks</th><th>Success</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tasks</h2>
+    <div style="max-height:260px;overflow:auto">
+      <table id="tasks">
+        <thead><tr><th>Task</th><th>Status</th><th>Stage</th><th>ms</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dynamic service registry</h2>
+    <div class="row" style="margin-top:0">
+      <input id="q" placeholder="discover services…" oninput="renderServices()" />
+    </div>
+    <div style="max-height:260px;overflow:auto;margin-top:8px">
+      <table id="services">
+        <thead><tr><th>Service</th><th>Version</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Response quality</h2>
+    <div id="qscore" style="font-size:30px;font-weight:600">—</div>
+    <div class="muted" id="qmeta"></div>
+    <canvas id="qchart" width="330" height="90" style="width:100%;margin-top:8px"></canvas>
+  </section>
+
+  <section>
+    <h2>Model usage &amp; cost</h2>
+    <table id="usage"><thead><tr><th>Model</th><th>Calls</th><th>Tokens</th><th>USD</th></tr></thead>
+      <tbody></tbody></table>
+    <div class="muted" id="cost" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>Tools &amp; integrations</h2>
+    <div id="tools"></div>
+  </section>
+
+  <section>
+    <h2>Safety approvals <span id="pend" class="muted"></span></h2>
+    <div style="max-height:240px;overflow:auto">
+      <table id="approvals">
+        <thead><tr><th>Category</th><th>Description</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>Audit trail <span class="muted" style="text-transform:none">— every sensitive action is logged</span></h2>
+    <div class="log" id="audit">—</div>
+  </section>
+</main>
+<footer>Gerviz Autonomous AI Engineering Engine · 40 agents · self-improving loop OBSERVE→…→IMPROVE</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const api = async (p, opts) => (await fetch(p, opts)).json();
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+async function refresh(){
+  try{
+    const [h] = await Promise.all([api('/api/health')]);
+    $('health').textContent = '● ' + h.status; $('health').className='tag active';
+  }catch(e){ $('health').textContent='● offline'; $('health').className='tag bad'; }
+  $('clock').textContent = new Date().toLocaleString();
+  const d = await api('/api/dashboard');
+  renderKpis(d); renderAgents(d); renderTasks(d); renderServices(d);
+  renderQuality(d); renderUsage(d); renderTools(d); renderAudit();
+  renderApprovals();
+}
+
+function pill(s){ return `<span class="pill ${esc(s)}">${esc(s)}</span>`; }
+
+function renderKpis(d){
+  const m = d.metrics;
+  const items = [
+    ['Agents', d.agent_stats.active + ' / ' + d.agent_stats.total],
+    ['Tasks', m.tasks_total],
+    ['Completed', m.tasks_completed],
+    ['Failed', m.tasks_failed],
+    ['Quality avg', d.quality.avg ?? '—'],
+    ['Services', d.services.length],
+    ['Pending approvals', d.approvals_pending],
+    ['Cost USD', m.total_cost_usd],
+    ['Tokens', m.total_tokens],
+    ['Knowledge', d.knowledge_entries],
+    ['Tool calls', (d.tools.available.length) + ' ready / ' + d.tools.declared.length + ' total'],
+    ['Improvement cycles', d.improvement_cycles],
+  ];
+  $('kpis').innerHTML = items.map(([l,v])=>
+    `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join('');
+}
+
+function renderAgents(d){
+  $('agentstats').textContent = `(${d.agent_stats.total} total · ${d.agent_stats.groups} groups)`;
+  $('agents').tBodies[0].innerHTML = d.agents.map(a=>`<tr>
+    <td class="muted">${esc(a.id)}</td>
+    <td><b>${esc(a.name)}</b></td>
+    <td class="muted">${esc(a.group.replace(/^[A-F]\.\s*/,''))}</td>
+    <td class="muted">${esc(a.capabilities.slice(0,4).join(', '))}</td>
+    <td class="muted">${esc(a.tools.join(', '))}</td>
+    <td>${pill(a.status)}</td>
+    <td>${a.tasks_completed+a.tasks_failed}</td>
+    <td>${(a.success_rate*100).toFixed(0)}%</td>
+    <td><button onclick="toggleAgent('${a.id}','${a.status}')">${
+      a.status==='active'?'disable':'enable'}</button></td></tr>`).join('');
+}
+
+async function toggleAgent(id, cur){
+  await api(`/api/agents/${id}/status?active=${cur!=='active'}`,{method:'POST'});
+  refresh();
+}
+
+function renderTasks(d){
+  const rows = d.tasks.slice().reverse().slice(0,40);
+  $('tasks').tBodies[0].innerHTML = rows.length ? rows.map(t=>`<tr>
+    <td>${esc(t.task_id)}<div class="muted" style="max-width:260px;overflow:hidden;
+        text-overflow:ellipsis;white-space:nowrap">${esc(t.request||'')}</div></td>
+    <td>${pill(t.status||'?')}</td><td class="muted">${esc(t.stage||'')}</td>
+    <td class="muted">${t.latency_ms ?? ''}</td></tr>`).join('')
+    : `<tr><td colspan="4" class="muted">no tasks yet</td></tr>`;
+}
+
+function renderServices(d){
+  const q = ($('q').value||'').toLowerCase();
+  const list = d.services.filter(s => !q || (s.name+s.description).toLowerCase().includes(q));
+  $('services').tBodies[0].innerHTML = list.length ? list.map(s=>`<tr>
+    <td><b>${esc(s.name)}</b><div class="muted">${esc(s.description.slice(0,90))}</div></td>
+    <td class="muted">${esc(s.version)}</td><td>${pill(s.status)}</td></tr>`).join('')
+    : `<tr><td colspan="3" class="muted">no services registered</td></tr>`;
+}
+function renderServices(){ refresh(); }
+
+function renderQuality(d){
+  $('qscore').textContent = d.quality.avg ?? '—';
+  $('qmeta').textContent = `${d.quality.samples} scored answers · threshold 0.65`;
+  const h = d.quality.history, c = $('qchart'), ctx = c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  if(!h.length){ ctx.fillStyle='#8b949e'; ctx.font='12px sans-serif';
+    ctx.fillText('no quality samples yet', 10, 45); return; }
+  const w = c.width/(h.length||1);
+  ctx.fillStyle='#58a6ff';
+  h.forEach((s,i)=>{ const bh = Math.max(3, s*c.height);
+    ctx.fillRect(i*w, c.height-bh, Math.max(2,w-2), bh); });
+  ctx.strokeStyle='#30363d'; ctx.strokeRect(0, c.height-0.65*c.height, c.width, 0.65*c.height);
+}
+
+function renderUsage(d){
+  const u = d.model_usage || {};
+  $('usage').tBodies[0].innerHTML = Object.entries(u).map(([m,v])=>`<tr>
+    <td>${esc(m)}</td><td>${v.calls}</td><td>${v.tokens}</td>
+    <td>$${v.cost_usd}</td></tr>`).join('')
+    || `<tr><td colspan="4" class="muted">no model calls yet</td></tr>`;
+  $('cost').textContent = `total: $${d.total_cost_usd} · ${d.metrics.total_tokens} tokens`;
+}
+
+function renderTools(d){
+  const ok = new Set(d.tools.available);
+  $('tools').innerHTML = d.tools.declared.map(t=>{
+    const ready = ok.has(t);
+    return `<div class="dim"><span>${ready?'🟢':'🟡'} ${esc(t)}</span>
+      <span class="muted">${ready?'wired':'capability missing'}</span></div>`;
+  }).join('');
+}
+
+async function renderApprovals(){
+  const a = await api('/api/approvals');
+  $('pend').textContent = `(${a.pending.length} pending)`;
+  $('approvals').tBodies[0].innerHTML = a.all.length ? a.all.map(r=>`<tr>
+    <td>${esc(r.category)}</td><td class="muted">${esc(r.description)}</td>
+    <td>${pill(r.status)}</td>
+    <td>${r.status==='pending'
+      ? `<button onclick="decide('${r.id}',true)">approve</button>
+         <button onclick="decide('${r.id}',false)">reject</button>` : ''}</td>
+    </tr>`).join('') : `<tr><td colspan="4" class="muted">nothing requested</td></tr>`;
+}
+async function decide(id, ok){
+  await api('/api/approvals/'+id,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({approved:ok})});
+  refresh();
+}
+async function approveAll(){
+  const a = await api('/api/approvals');
+  for(const r of a.pending) await decide(r.id, true);
+}
+
+async function runTask(){
+  const req = $('req').value.trim(); if(!req) return;
+  $('tasklog').textContent = 'executing 10-stage workflow…';
+  try{
+    const res = await api('/api/tasks',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({request:req, customer_id:$('cust').value||'anonymous'})});
+    const lines = [];
+    lines.push(`TASK ${res.task_id} → ${res.status}  (stage: ${res.stage}, ${res.latency_ms} ms)`);
+    (res.plan?.steps||[]).forEach(s=>lines.push(`  [${s.status}] ${s.title}`));
+    (res.trace||[]).forEach(t=>lines.push(`  ${t.stage}: ${t.event} ${JSON.stringify(
+      Object.fromEntries(Object.entries(t).filter(([k])=>!['ts','stage','event'].includes(k)))
+    ).slice(0,180)}`));
+    if(res.quality) lines.push(`QUALITY ${res.quality.overall} — worst: ${res.quality.worst_dimension}`,
+      ...(res.quality.issues||[]).map(i=>'  ⚠ '+i));
+    $('tasklog').textContent = lines.join('\n');
+  }catch(e){ $('tasklog').textContent = 'error: '+e; }
+  refresh();
+}
+
+async function runCycle(){
+  $('tasklog').textContent = 'running OBSERVE→…→IMPROVE cycle…';
+  const r = await api('/api/improvement/cycle',{method:'POST'});
+  $('tasklog').textContent = JSON.stringify(r,null,2);
+  refresh();
+}
+
+refresh(); setInterval(refresh, 8000);
+</script>
+</body>
+</html>

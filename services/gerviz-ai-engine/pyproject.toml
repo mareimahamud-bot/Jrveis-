@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gerviz-engine"
+version = "0.1.0"
+description = "Gerviz Autonomous AI Engineering & Self-Improvement Engine (40 specialized agents)"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+gerviz = "gerviz.main:main"
+
+[tool.setuptools.packages.find]
+include = ["gerviz*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

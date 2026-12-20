@@ -1,0 +1,7 @@
+# runtime (dashboard only — core engine is stdlib-only)
+fastapi>=0.110
+uvicorn>=0.29
+
+# tests
+pytest>=8.0
+httpx>=0.27
