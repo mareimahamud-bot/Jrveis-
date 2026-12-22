@@ -91,6 +91,16 @@ const envSchema = z.object({
   OAUTH_TOKEN_ENCRYPTION_KEY: z.string().optional().default(''),
 
   GERVIZ_ENGINE_URL: z.string().default('http://localhost:8000'),
+
+  // Ten-project company integrations (docs/INTEGRATIONS_10.md).
+  // All optional: an integration stays disabled until its vars are set.
+  AGENT_REACH_BIN: z.string().optional().default(''),
+  N8N_WEBHOOK_BASE_URL: z.string().optional().default(''),
+  N8N_API_KEY: z.string().optional().default(''),
+  OPENCLAW_GATEWAY_URL: z.string().optional().default(''),
+  OPENCLAW_GATEWAY_TOKEN: z.string().optional().default(''),
+  MEMPALACE_URL: z.string().optional().default(''),
+  MEMPALACE_API_KEY: z.string().optional().default(''),
   PYTHON_AI_URL: z.string().default('http://localhost:8001'),
   PYTHON_RESEARCH_URL: z.string().default('http://localhost:8002'),
   PYTHON_DATA_URL: z.string().default('http://localhost:8003'),
