@@ -22,6 +22,7 @@ export const encrypt=(plain:string)=>{const iv=crypto.randomBytes(12);
   const enc=Buffer.concat([c.update(plain,'utf8'),c.final()]);
   return [iv,c.getAuthTag(),enc].map(b=>b.toString('base64')).join('.')};
 export const decrypt=(v:string)=>{const [iv,tag,enc]=v.split('.').map(s=>Buffer.from(s,'base64'));
+  if(!iv||!tag||!enc)throw new Error('invalid encrypted value');
   const d=crypto.createDecipheriv('aes-256-gcm',key(),iv); d.setAuthTag(tag);
   return Buffer.concat([d.update(enc),d.final()]).toString('utf8')};
 export const CATEGORIES=['Communication','Productivity','Development','Cloud Storage','Research',
