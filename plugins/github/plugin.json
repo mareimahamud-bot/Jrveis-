@@ -1,0 +1,48 @@
+{
+ "id": "github",
+ "name": "GitHub",
+ "version": "1.0.0",
+ "description": "Repos, issues, pull requests",
+ "category": "Development",
+ "developer": "JRVEIS",
+ "authType": "oauth",
+ "featured": true,
+ "keywords": [
+  "github",
+  "repo",
+  "code",
+  "issue",
+  "جيت",
+  "هب",
+  "كود"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "repos",
+   "description": "List repos",
+   "approval": false
+  },
+  {
+   "id": "issues",
+   "description": "List issues",
+   "approval": false
+  },
+  {
+   "id": "create-issue",
+   "description": "Create issue",
+   "approval": true
+  }
+ ],
+ "oauth": {
+  "authUrl": "https://github.com/login/oauth/authorize",
+  "tokenUrl": "https://github.com/login/oauth/access_token",
+  "scopes": [
+   "repo"
+  ],
+  "clientIdEnv": "GITHUB_CLIENT_ID",
+  "clientSecretEnv": "GITHUB_CLIENT_SECRET"
+ }
+}

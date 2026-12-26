@@ -1,0 +1,47 @@
+{
+ "id": "google-drive",
+ "name": "Google Drive",
+ "version": "1.0.0",
+ "description": "Search/read/create Drive files",
+ "category": "Cloud Storage",
+ "developer": "JRVEIS",
+ "authType": "oauth",
+ "featured": true,
+ "keywords": [
+  "drive",
+  "files",
+  "documents",
+  "درايف",
+  "ملفات",
+  "مستندات"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "search",
+   "description": "Search files",
+   "approval": false
+  },
+  {
+   "id": "read",
+   "description": "File metadata",
+   "approval": false
+  },
+  {
+   "id": "create",
+   "description": "Create file",
+   "approval": true
+  }
+ ],
+ "oauth": {
+  "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "clientIdEnv": "GOOGLE_CLIENT_ID",
+  "clientSecretEnv": "GOOGLE_CLIENT_SECRET",
+  "scopes": [
+   "https://www.googleapis.com/auth/drive.file"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "gmail",
+ "name": "Gmail",
+ "version": "1.0.0",
+ "description": "Search/read/draft/send Gmail",
+ "category": "Communication",
+ "developer": "JRVEIS",
+ "authType": "oauth",
+ "featured": true,
+ "keywords": [
+  "gmail",
+  "email",
+  "inbox",
+  "إيميل",
+  "جيميل",
+  "رسائل",
+  "بريد"
+ ],
+ "permissions": [
+  "network",
+  "email.read",
+  "email.send"
+ ],
+ "tools": [
+  {
+   "id": "search",
+   "description": "Search emails",
+   "approval": false
+  },
+  {
+   "id": "read",
+   "description": "Read message",
+   "approval": false
+  },
+  {
+   "id": "draft",
+   "description": "Create draft",
+   "approval": false
+  },
+  {
+   "id": "send",
+   "description": "Send email",
+   "approval": true
+  }
+ ],
+ "oauth": {
+  "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "clientIdEnv": "GOOGLE_CLIENT_ID",
+  "clientSecretEnv": "GOOGLE_CLIENT_SECRET",
+  "scopes": [
+   "https://www.googleapis.com/auth/gmail.modify"
+  ]
+ }
+}

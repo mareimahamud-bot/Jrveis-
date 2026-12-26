@@ -1,0 +1,26 @@
+{
+ "id": "web-search",
+ "name": "Web Search",
+ "version": "1.0.0",
+ "description": "Web search",
+ "category": "Research",
+ "developer": "JRVEIS",
+ "authType": "none",
+ "featured": true,
+ "keywords": [
+  "search",
+  "web",
+  "بحث",
+  "ويب"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "search",
+   "description": "Search web",
+   "approval": false
+  }
+ ]
+}

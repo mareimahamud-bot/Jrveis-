@@ -1,0 +1,41 @@
+{
+ "id": "slack",
+ "name": "Slack",
+ "version": "1.0.0",
+ "description": "Search/send Slack messages",
+ "category": "Communication",
+ "developer": "JRVEIS",
+ "authType": "oauth",
+ "featured": true,
+ "keywords": [
+  "slack",
+  "messages",
+  "سلاك",
+  "رسائل"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "channels",
+   "description": "List channels",
+   "approval": false
+  },
+  {
+   "id": "send",
+   "description": "Send message",
+   "approval": true
+  }
+ ],
+ "oauth": {
+  "authUrl": "https://slack.com/oauth/v2/authorize",
+  "tokenUrl": "https://slack.com/api/oauth.v2.access",
+  "scopes": [
+   "channels:read",
+   "chat:write"
+  ],
+  "clientIdEnv": "SLACK_CLIENT_ID",
+  "clientSecretEnv": "SLACK_CLIENT_SECRET"
+ }
+}

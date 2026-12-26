@@ -29,6 +29,7 @@ import { creativeRoutes } from './routes/creative';
 import { researchRoutes } from './routes/research';
 import { oauthRoutes } from './routes/oauth';
 import { adminRoutes } from './routes/admin';
+import { pluginRoutes } from './routes/plugins';
 import { eventBus, REALTIME_CHANNEL, RealtimeEvent, EVENT_ORIGIN } from '../monitoring/events';
 import { verifyAccessToken } from '../security/jwt';
 
@@ -139,6 +140,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await researchRoutes(app);
   await oauthRoutes(app);
   await adminRoutes(app);
+  await pluginRoutes(app);
 
   // Socket.IO for real-time events (same HTTP server)
   const io = new SocketIOServer(app.server, {

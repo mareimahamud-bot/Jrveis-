@@ -1,0 +1,32 @@
+{
+ "id": "notion",
+ "name": "Notion",
+ "version": "1.0.0",
+ "description": "Search/read/create Notion pages",
+ "category": "Documents",
+ "developer": "JRVEIS",
+ "authType": "api_key",
+ "featured": true,
+ "keywords": [
+  "notion",
+  "notes",
+  "pages",
+  "نوشن",
+  "ملاحظات"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "search",
+   "description": "Search workspace",
+   "approval": false
+  },
+  {
+   "id": "create",
+   "description": "Create page",
+   "approval": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"id":"hello","name":"Hello","version":"1.0.0","description":"Example plugin","permissions":[],"tools":[{"id":"greet","description":"Greet by name"}],"hooks":["onStart"]}

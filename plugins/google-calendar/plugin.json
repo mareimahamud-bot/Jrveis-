@@ -1,0 +1,47 @@
+{
+ "id": "google-calendar",
+ "name": "Google Calendar",
+ "version": "1.0.0",
+ "description": "Events, availability, scheduling",
+ "category": "Productivity",
+ "developer": "JRVEIS",
+ "authType": "oauth",
+ "featured": true,
+ "keywords": [
+  "calendar",
+  "meeting",
+  "schedule",
+  "تقويم",
+  "اجتماع",
+  "موعد"
+ ],
+ "permissions": [
+  "network"
+ ],
+ "tools": [
+  {
+   "id": "list",
+   "description": "List events",
+   "approval": false
+  },
+  {
+   "id": "create",
+   "description": "Create event",
+   "approval": true
+  },
+  {
+   "id": "delete",
+   "description": "Cancel event",
+   "approval": true
+  }
+ ],
+ "oauth": {
+  "authUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "clientIdEnv": "GOOGLE_CLIENT_ID",
+  "clientSecretEnv": "GOOGLE_CLIENT_SECRET",
+  "scopes": [
+   "https://www.googleapis.com/auth/calendar"
+  ]
+ }
+}

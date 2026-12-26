@@ -1,0 +1,17 @@
+# Planned integrations (architecture-ready, not connected)
+- outlook: add plugins/outlook/ manifest+tools with official API + OAuth config; never mark connected until verified
+- teams: add plugins/teams/ manifest+tools with official API + OAuth config; never mark connected until verified
+- dropbox: add plugins/dropbox/ manifest+tools with official API + OAuth config; never mark connected until verified
+- onedrive: add plugins/onedrive/ manifest+tools with official API + OAuth config; never mark connected until verified
+- trello: add plugins/trello/ manifest+tools with official API + OAuth config; never mark connected until verified
+- linear: add plugins/linear/ manifest+tools with official API + OAuth config; never mark connected until verified
+- jira: add plugins/jira/ manifest+tools with official API + OAuth config; never mark connected until verified
+- figma: add plugins/figma/ manifest+tools with official API + OAuth config; never mark connected until verified
+- wordpress: add plugins/wordpress/ manifest+tools with official API + OAuth config; never mark connected until verified
+- vercel: add plugins/vercel/ manifest+tools with official API + OAuth config; never mark connected until verified
+- spotify: add plugins/spotify/ manifest+tools with official API + OAuth config; never mark connected until verified
+- youtube: add plugins/youtube/ manifest+tools with official API + OAuth config; never mark connected until verified
+- weather: add plugins/weather/ manifest+tools with official API + OAuth config; never mark connected until verified
+- maps: add plugins/maps/ manifest+tools with official API + OAuth config; never mark connected until verified
+- image-generation: add plugins/image-generation/ manifest+tools with official API + OAuth config; never mark connected until verified
+- document-processing: add plugins/document-processing/ manifest+tools with official API + OAuth config; never mark connected until verified

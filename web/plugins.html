@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JRVEIS Plugin Store</title><style>body{background:#0a0a0c;color:#eee;font-family:system-ui;margin:0;padding:20px}
+h1{color:#f5a623}input,select{background:#1a1a1e;color:#eee;border:1px solid #333;padding:10px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.card{background:#141417;border:1px solid #2a2a2e;border-radius:14px;padding:16px}
+button{background:#f5a623;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.badge{color:#f5a623;font-size:12px}</style></head><body>
+<h1>JRVEIS — متجر الإضافات Plugin Store</h1>
+<input id=q placeholder="ابحث Search…" oninput=load()> <select id=c onchange=load()><option value="">كل الفئات</option></select>
+<div class=grid id=g></div><script>
+const tok=localStorage.getItem('token')||'';
+async function load(){const r=await fetch(`/api/v1/plugin-store?q=${q.value}&category=${c.value}`,
+{headers:{authorization:'Bearer '+tok}});const d=await r.json();
+if(c.options.length<2)d.categories.forEach(x=>c.innerHTML+=`<option>${x}</option>`);
+g.innerHTML=d.plugins.map(p=>`<div class=card><div class=badge>${p.manifest.category} · ${p.connectionStatus}</div>
+<h3>${p.manifest.name}</h3><p>${p.manifest.description}</p><p>${p.capabilities.join(', ')}</p>
+<button onclick="act('${p.manifest.id}','${p.installed?'uninstall':'install'}')">${p.installed?'إلغاء تثبيت Uninstall':'تثبيت Install'}</button></div>`).join('')}
+async function act(id,a){await fetch(`/api/v1/plugin-store/${id}/${a}`,{method:'POST',
+headers:{authorization:'Bearer '+tok}});load()} load();
+</script></body></html>
